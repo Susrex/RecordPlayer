@@ -1,63 +1,53 @@
+#include "Stepper.cpp"
+#include "button.cpp"
+#include "constants.h"
 #include <Arduino.h>
 #include <Servo.h>
 
-typedef unsigned long timestamp;
-
 constexpr byte SERVO_PIN = 9;
-constexpr int SERVO_STEP = 1; // [deg]
-timestamp servoUpdate = 15;	  // [ms]
+constexpr byte BUTTON_LIFT_PIN = 2;
+constexpr byte BUTTON_TURN_PIN = 3;
+constexpr byte STEPPER_STEP_PIN = 10;
+constexpr byte STEPPER_DIR_PIN = 11;
 
-enum ServoState { SS_LEFT = -1, SS_RIGHT = 1, SS_IDLE };
-enum Direction { LEFT, RIGHT };
-
-class AsyncServo
-{
-  public:
-	void init(byte pin) { _servo.attach(pin); }
-
-	void update(timestamp currentTime)
-	{
-		if(currentTime - _lastUpdate < servoUpdate || _state == SS_IDLE) {
-			return;
-		}
-		_lastUpdate = currentTime;
-
-		_currentPosition += _state * SERVO_STEP;
-		_servo.write(_currentPosition);
-
-		if(_currentPosition == _destination) {
-			// TODO: What is step doesn't match destination?
-			_state = SS_IDLE;
-		}
-	}
-
-	void moveTo(int destination, Direction direction)
-	{
-		_destination = destination;
-		_state = (direction == LEFT) ? SS_LEFT : SS_RIGHT;
-	}
-
-  private:
-	Servo _servo;
-	ServoState _state;
-	int _destination;
-	int _currentPosition;
-	timestamp _lastUpdate;
-};
-
-AsyncServo asyncServo;
+Servo servo;
+Stepper stepper;
+Button buttonLift;
+Button buttonTurn;
 
 void setup()
 {
 	Serial.begin(9600);
-	asyncServo.init(SERVO_PIN);
-
-	asyncServo.moveTo(90, RIGHT);
+	servo.attach(SERVO_PIN);
+	// asyncServo.init(SERVO_PIN);
+	buttonLift.init(BUTTON_LIFT_PIN);
+	buttonTurn.init(BUTTON_TURN_PIN);
+	stepper.init(STEPPER_STEP_PIN, STEPPER_DIR_PIN);
 }
 
 void loop()
 {
 	timestamp currentTime = millis();
 
-	asyncServo.update(currentTime);
+	bool lift = buttonLift.buttonSignal(currentTime);
+	bool turn = buttonTurn.buttonSignal(currentTime);
+
+	if(lift && turn) {
+		stepper.stop();
+		return;
+	}
+
+	if(lift) {
+		Serial.println("Lift");
+		stepper.turn(STEPPER_CLOCKWISE);
+		servo.write(180);
+	}
+
+	if(turn) {
+		Serial.println("Turn");
+		stepper.turn(STEPPER_COUNTER_CLOCKWISE);
+		servo.write(0);
+	}
+
+	stepper.update(currentTime);
 }
