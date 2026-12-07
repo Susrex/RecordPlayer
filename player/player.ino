@@ -1,3 +1,4 @@
+#include "AsyncServo.cpp"
 #include "HallSensor.cpp"
 #include "Stepper.cpp"
 #include "button.cpp"
@@ -14,23 +15,35 @@ constexpr byte STEPPER_DIR_PIN = 11;
 constexpr byte HALL_SENSOR_PIN = 4;
 
 // Components
-Servo servo;
+AsyncServo servo;
 Stepper stepper;
 Button buttonLift;
 Button buttonTurn;
 HallSensor hallSensor;
 
+enum PlayerState {
+	PLAYER_IDLE,
+	PLAYER_PLACING_NEEDLE,
+	PLAYER_PLAYING,
+	PLAYER_REMOVING_NEEDLE,
+};
+
 void setup()
 {
 	Serial.begin(9600);
-	servo.attach(SERVO_PIN);
-	// asyncServo.init(SERVO_PIN);
+
+	servo.init(SERVO_PIN);
+	servo.set_speed(20);
 	buttonLift.init(BUTTON_LIFT_PIN);
 	buttonTurn.init(BUTTON_TURN_PIN);
 	stepper.init(STEPPER_STEP_PIN, STEPPER_DIR_PIN);
 	stepper.set_speed(10);
 	hallSensor.init(HALL_SENSOR_PIN, HIGH);
 }
+
+PlayerState playerState = PLAYER_IDLE;
+
+void player_update(timestamp currentTime) {}
 
 void loop()
 {
@@ -43,13 +56,13 @@ void loop()
 	if(lift) {
 		Serial.println("Lift");
 		stepper.turn(STEPPER_CLOCKWISE);
-		servo.write(180);
+		servo.moveTo(180);
 	}
 
 	if(turn) {
 		Serial.println("Turn");
 		stepper.turn(STEPPER_COUNTER_CLOCKWISE);
-		servo.write(0);
+		servo.moveTo(0);
 	}
 
 	if(magnet) {
@@ -57,4 +70,5 @@ void loop()
 	}
 
 	stepper.update(micros());
+	servo.update(currentTime);
 }
