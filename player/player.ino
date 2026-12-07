@@ -4,6 +4,7 @@
 #include <Arduino.h>
 #include <Servo.h>
 
+// Pins
 constexpr byte SERVO_PIN = 9;
 constexpr byte BUTTON_LIFT_PIN = 2;
 constexpr byte BUTTON_TURN_PIN = 3;
@@ -23,6 +24,7 @@ void setup()
 	buttonLift.init(BUTTON_LIFT_PIN);
 	buttonTurn.init(BUTTON_TURN_PIN);
 	stepper.init(STEPPER_STEP_PIN, STEPPER_DIR_PIN);
+	stepper.set_speed(10);
 }
 
 void loop()
@@ -49,5 +51,5 @@ void loop()
 		servo.write(0);
 	}
 
-	stepper.update(currentTime);
+	stepper.update(micros());
 }

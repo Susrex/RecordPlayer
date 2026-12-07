@@ -4,7 +4,7 @@
 #include "constants.h"
 #include <Arduino.h>
 
-constexpr int STEP_DELAY = 2; // [ms] delay between steps
+constexpr int STEPS_PER_REVOLUTION = 200;
 
 enum StepperState {
 	STEPPER_OFF,
@@ -15,22 +15,34 @@ enum StepperState {
 class Stepper
 {
   public:
-	void init(byte stepPin, byte dirPin)
+	/**
+	 * @brief Initialize the stepper motor
+	 *
+	 * @param stepPin
+	 * @param dirPin
+	 * @param edgeIntervalUs time between STEP pin transitions in microseconds,
+	 * controls speed
+	 */
+	void init(byte stepPin, byte dirPin,
+			  timestamp edgeIntervalUs = STEPPER_EDGE_INTERVAL_US)
 	{
 		_stepPin = stepPin;
 		_dirPin = dirPin;
 		_state = STEPPER_OFF;
-		_lastStep = 0;
+		_lastTransition = 0;
+		_edgeIntervalUs = edgeIntervalUs;
 		pinMode(_stepPin, OUTPUT);
 		pinMode(_dirPin, OUTPUT);
+		digitalWrite(_stepPin, LOW);
 	}
 
 	void update(timestamp currentTime)
 	{
-		if(currentTime - _lastStep < STEP_DELAY) {
+		if(_state == STEPPER_OFF
+		   || currentTime - _lastTransition < _edgeIntervalUs) {
 			return;
 		}
-		_lastStep = currentTime;
+		_lastTransition = currentTime;
 
 		switch(_state) {
 		case STEPPER_OFF:
@@ -48,9 +60,29 @@ class Stepper
 	{
 		set_direction(direction);
 		set_high();
+		_lastTransition = micros();
 	}
 
-	void stop() { _state = STEPPER_OFF; }
+	void stop()
+	{
+		digitalWrite(_stepPin, LOW);
+		_state = STEPPER_OFF;
+	}
+
+	void set_speed(unsigned int rpm)
+	{
+		if(rpm == 0) {
+			stop();
+			return;
+		}
+
+		constexpr unsigned long MICROSECONDS_PER_MINUTE = 60UL * 1000000UL;
+		const unsigned long stepPeriodUs
+			= MICROSECONDS_PER_MINUTE
+			  / (static_cast<unsigned long>(rpm) * STEPS_PER_REVOLUTION);
+
+		_edgeIntervalUs = stepPeriodUs / 2;
+	}
 
 	// Blocking call to turn the stepper a number of steps in a given direction
 	void turn(int steps, ServoDirection direction)
@@ -59,16 +91,17 @@ class Stepper
 
 		for(int i = 0; i < steps; i++) {
 			digitalWrite(_stepPin, HIGH);
-			delayMicroseconds(STEP_DELAY);
+			delayMicroseconds(STEPPER_EDGE_INTERVAL_US);
 			digitalWrite(_stepPin, LOW);
-			delayMicroseconds(STEP_DELAY);
+			delayMicroseconds(STEPPER_EDGE_INTERVAL_US);
 		}
 	}
 
   private:
 	byte _stepPin;
 	byte _dirPin;
-	timestamp _lastStep;
+	timestamp _edgeIntervalUs;
+	timestamp _lastTransition;
 	StepperState _state;
 
 	void set_direction(StepperDirection dir) { digitalWrite(_dirPin, dir); }
