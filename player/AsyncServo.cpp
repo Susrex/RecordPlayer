@@ -11,6 +11,9 @@ constexpr timestamp SERVO_MILLISECONDS_PER_SECOND = 1000;
 constexpr timestamp SERVO_MAX_SPEED_DEGREES_PER_SECOND
 	= SERVO_MILLISECONDS_PER_SECOND * SERVO_STEP;
 
+constexpr int SERVO_UP_POSITION = 40;
+constexpr int SERVO_DOWN_POSITION = 180;
+
 enum ServoState { SS_LEFT = -1, SS_RIGHT = 1, SS_IDLE = 0 };
 
 class AsyncServo
@@ -22,6 +25,7 @@ class AsyncServo
 		_state = SS_IDLE;
 		_destination = 0;
 		_lastUpdate = 0;
+		_movingUp = false;
 		// Servo attach drives the servo to position 90
 		_currentPosition = 90;
 		_servo.attach(pin);
@@ -64,6 +68,16 @@ class AsyncServo
 		return true;
 	}
 
+	void toggle()
+	{
+		if(_movingUp) {
+			moveTo(SERVO_DOWN_POSITION);
+		} else {
+			moveTo(SERVO_UP_POSITION);
+		}
+		_movingUp = !_movingUp;
+	}
+
   private:
 	Servo _servo;
 	ServoState _state;
@@ -71,6 +85,7 @@ class AsyncServo
 	int _currentPosition;
 	timestamp _updateInterval;
 	timestamp _lastUpdate;
+	bool _movingUp;
 };
 
 #endif // ASYNC_SERVO

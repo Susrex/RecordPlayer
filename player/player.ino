@@ -8,17 +8,19 @@
 
 // Pins
 constexpr byte SERVO_PIN = 9;
-constexpr byte BUTTON_LIFT_PIN = 2;
-constexpr byte BUTTON_TURN_PIN = 3;
+constexpr byte BUTTON_TURN_RIGHT_PIN = 2;
+constexpr byte BUTTON_TURN_LEFT_PIN = 3;
+constexpr byte BUTTON_LIFT_PIN = 4;
 constexpr byte STEPPER_STEP_PIN = 10;
 constexpr byte STEPPER_DIR_PIN = 11;
-constexpr byte HALL_SENSOR_PIN = 4;
+constexpr byte HALL_SENSOR_PIN = 5;
 
 // Components
 AsyncServo servo;
 Stepper stepper;
 Button buttonLift;
-Button buttonTurn;
+Button buttonTurnLeft;
+Button buttonTurnRight;
 HallSensor hallSensor;
 
 enum PlayerState {
@@ -35,7 +37,8 @@ void setup()
 	servo.init(SERVO_PIN);
 	servo.set_speed(20);
 	buttonLift.init(BUTTON_LIFT_PIN);
-	buttonTurn.init(BUTTON_TURN_PIN);
+	buttonTurnRight.init(BUTTON_TURN_RIGHT_PIN);
+	buttonTurnLeft.init(BUTTON_TURN_LEFT_PIN);
 	stepper.init(STEPPER_STEP_PIN, STEPPER_DIR_PIN);
 	stepper.set_speed(10);
 	hallSensor.init(HALL_SENSOR_PIN, HIGH);
@@ -49,20 +52,26 @@ void loop()
 {
 	timestamp currentTime = millis();
 
+	const int angle = 50;
+
 	bool lift = buttonLift.buttonSignal(currentTime);
-	bool turn = buttonTurn.buttonSignal(currentTime);
+	bool turnLeft = buttonTurnLeft.buttonSignal(currentTime);
+	bool turnRight = buttonTurnRight.buttonSignal(currentTime);
 	bool magnet = hallSensor.magnetEnterSignal(currentTime);
+
+	if(turnRight) {
+		Serial.println("Lift");
+		stepper.turn_by(angle, STEPPER_CLOCKWISE);
+	}
+
+	if(turnLeft) {
+		Serial.println("Turn");
+		stepper.turn_by(angle, STEPPER_COUNTER_CLOCKWISE);
+	}
 
 	if(lift) {
 		Serial.println("Lift");
-		stepper.turn(STEPPER_CLOCKWISE);
-		servo.moveTo(180);
-	}
-
-	if(turn) {
-		Serial.println("Turn");
-		stepper.turn(STEPPER_COUNTER_CLOCKWISE);
-		servo.moveTo(0);
+		servo.toggle();
 	}
 
 	if(magnet) {

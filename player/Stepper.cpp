@@ -12,6 +12,11 @@ enum StepperState {
 	STEPPER_PULSE_LOW,
 };
 
+struct TurningTo {
+	bool isTurning;
+	int stepsLeft;
+};
+
 class Stepper
 {
   public:
@@ -31,6 +36,8 @@ class Stepper
 		_state = STEPPER_OFF;
 		_lastTransition = 0;
 		_edgeIntervalUs = edgeIntervalUs;
+		_turningTo.isTurning = false;
+		_turningTo.stepsLeft = 0;
 		pinMode(_stepPin, OUTPUT);
 		pinMode(_dirPin, OUTPUT);
 		digitalWrite(_stepPin, LOW);
@@ -49,8 +56,20 @@ class Stepper
 			break;
 		case STEPPER_PULSE_HIGH:
 			set_low();
+			if(_turningTo.isTurning && _turningTo.stepsLeft == 0) {
+				_turningTo.isTurning = false;
+				stop();
+			}
 			break;
 		case STEPPER_PULSE_LOW:
+			if(_turningTo.isTurning) {
+				if(_turningTo.stepsLeft <= 0) {
+					_turningTo.isTurning = false;
+					stop();
+					return;
+				}
+				_turningTo.stepsLeft--;
+			}
 			set_high();
 			break;
 		}
@@ -85,7 +104,7 @@ class Stepper
 	}
 
 	// Blocking call to turn the stepper a number of steps in a given direction
-	void turn(int steps, ServoDirection direction)
+	void turn(int steps, StepperDirection direction)
 	{
 		digitalWrite(_dirPin, (direction == LEFT) ? LOW : HIGH);
 
@@ -97,12 +116,23 @@ class Stepper
 		}
 	}
 
+	void turn_by(int angle, StepperDirection direction)
+	{
+		// Calculate the number of steps needed to reach the desired angle
+		const int steps = (angle * STEPS_PER_REVOLUTION) / 360;
+		set_direction(direction);
+		_turningTo.isTurning = true;
+		_turningTo.stepsLeft = steps;
+		_state = STEPPER_PULSE_LOW;
+	}
+
   private:
 	byte _stepPin;
 	byte _dirPin;
 	timestamp _edgeIntervalUs;
 	timestamp _lastTransition;
 	StepperState _state;
+	TurningTo _turningTo;
 
 	void set_direction(StepperDirection dir) { digitalWrite(_dirPin, dir); }
 	void set_high()
