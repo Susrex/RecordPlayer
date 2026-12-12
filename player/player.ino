@@ -20,14 +20,14 @@ constexpr byte HALL_SENSOR_PIN = 9;
  * @brief How many degrees to turn when placing the needle on the vinyl from
  * home
  */
-constexpr int DEG_VINIL = 15;
+constexpr int DEG_VINIL = 20;
 
 /**
  * @brief How many degrees to turn when homing
  *
  * There is no sensor to detect the position... Using fixed angle instead.
  */
-constexpr int DEG_HOME = 90;
+constexpr int DEG_HOME = 45;
 
 enum PlayerState {
 	PLAYER_IDLE,
@@ -146,6 +146,7 @@ void player_update(timestamp currentTime, bool magnetDetected)
 
 	// --- 2. REMOVE SEQUENCE ---
 	case PLAYER_REMOVE_SEEK_MAGNET_CW:
+		stepper.set_speed(3);
 		if(magnetDetected) {
 			stepper.stop();
 			servo.up();
