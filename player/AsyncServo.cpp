@@ -60,6 +60,20 @@ class AsyncServo
 		}
 	}
 
+	void up()
+	{
+		_movingUp = true;
+		moveTo(SERVO_UP_POSITION);
+	}
+
+	void down()
+	{
+		_movingUp = false;
+		moveTo(SERVO_DOWN_POSITION);
+	}
+
+	bool is_moving() const { return _state != SS_IDLE; }
+
 	bool set_speed(unsigned int degreesPerSecond)
 	{
 		_updateInterval = (SERVO_MILLISECONDS_PER_SECOND * SERVO_STEP
@@ -71,11 +85,10 @@ class AsyncServo
 	void toggle()
 	{
 		if(_movingUp) {
-			moveTo(SERVO_DOWN_POSITION);
+			down();
 		} else {
-			moveTo(SERVO_UP_POSITION);
+			up();
 		}
-		_movingUp = !_movingUp;
 	}
 
   private:

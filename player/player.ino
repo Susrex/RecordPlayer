@@ -15,6 +15,36 @@ constexpr byte STEPPER_STEP_PIN = 6;
 constexpr byte STEPPER_DIR_PIN = 7;
 constexpr byte HALL_SENSOR_PIN = 9;
 
+// Config
+/**
+ * @brief How many degrees to turn when placing the needle on the vinyl from
+ * home
+ */
+constexpr int DEG_VINIL = 15;
+
+/**
+ * @brief How many degrees to turn when homing
+ *
+ * There is no sensor to detect the position... Using fixed angle instead.
+ */
+constexpr int DEG_HOME = 90;
+
+enum PlayerState {
+	PLAYER_IDLE,
+	// Place sequence
+	PLAYER_PLACE_HOME_CCW,
+	PLAYER_PLACE_MOVE_TO_VINYL_CW,
+	PLAYER_PLACE_LOWER_NEEDLE,
+	PLAYER_PLACE_RETURN_CCW,
+	// Playing
+	PLAYER_PLAYING,
+	// Remove sequence
+	PLAYER_REMOVE_HOME_CCW,
+	PLAYER_REMOVE_SEEK_MAGNET_CW,
+	PLAYER_REMOVE_LIFT_NEEDLE,
+	PLAYER_REMOVE_RETURN_CCW,
+};
+
 // Components
 AsyncServo servo;
 Stepper stepper;
@@ -22,13 +52,7 @@ Button buttonLift;
 Button buttonTurnLeft;
 Button buttonTurnRight;
 HallSensor hallSensor;
-
-enum PlayerState {
-	PLAYER_IDLE,
-	PLAYER_PLACING_NEEDLE,
-	PLAYER_PLAYING,
-	PLAYER_REMOVING_NEEDLE,
-};
+PlayerState playerState;
 
 void setup()
 {
@@ -36,48 +60,131 @@ void setup()
 
 	servo.init(SERVO_PIN);
 	servo.set_speed(20);
+	servo.up();
+
 	buttonLift.init(BUTTON_LIFT_PIN);
 	buttonTurnRight.init(BUTTON_TURN_RIGHT_PIN);
 	buttonTurnLeft.init(BUTTON_TURN_LEFT_PIN);
+
 	stepper.init(STEPPER_STEP_PIN, STEPPER_DIR_PIN);
 	stepper.set_speed(10);
+
 	hallSensor.init(HALL_SENSOR_PIN, HIGH);
+
+	playerState = PLAYER_IDLE;
 }
 
-PlayerState playerState = PLAYER_IDLE;
+void player_start_place()
+{
+	if(playerState != PLAYER_IDLE) {
+		return;
+	}
+	Serial.println("Action: Place");
+	stepper.turn_by(DEG_HOME, STEPPER_COUNTER_CLOCKWISE);
+	playerState = PLAYER_PLACE_HOME_CCW;
+}
 
-void player_update(timestamp currentTime) {}
+void player_start_remove()
+{
+	if(playerState != PLAYER_PLAYING && playerState != PLAYER_IDLE) {
+		return;
+	}
+	Serial.println("Action: Remove");
+	stepper.turn_by(DEG_HOME, STEPPER_COUNTER_CLOCKWISE);
+	playerState = PLAYER_REMOVE_HOME_CCW;
+}
+
+void player_update(timestamp currentTime, bool magnetDetected)
+{
+	stepper.update(micros());
+	servo.update(currentTime);
+
+	switch(playerState) {
+	case PLAYER_IDLE:
+	case PLAYER_PLAYING:
+		break;
+
+	// --- 1. PLACE SEQUENCE ---
+	case PLAYER_PLACE_HOME_CCW:
+		if(!stepper.is_turning()) {
+			stepper.turn_by(DEG_VINIL, STEPPER_CLOCKWISE);
+			playerState = PLAYER_PLACE_MOVE_TO_VINYL_CW;
+		}
+		break;
+
+	case PLAYER_PLACE_MOVE_TO_VINYL_CW:
+		if(!stepper.is_turning()) {
+			servo.down();
+			playerState = PLAYER_PLACE_LOWER_NEEDLE;
+		}
+		break;
+
+	case PLAYER_PLACE_LOWER_NEEDLE:
+		if(!servo.is_moving()) {
+			stepper.turn_by(DEG_VINIL, STEPPER_COUNTER_CLOCKWISE);
+			playerState = PLAYER_PLACE_RETURN_CCW;
+		}
+		break;
+
+	case PLAYER_PLACE_RETURN_CCW:
+		if(!stepper.is_turning()) {
+			playerState = PLAYER_PLAYING;
+			Serial.println("State: Playing");
+		}
+		break;
+
+	// --- 2. REMOVE SEQUENCE ---
+	case PLAYER_REMOVE_HOME_CCW:
+		if(!stepper.is_turning()) {
+			stepper.turn(STEPPER_CLOCKWISE);
+			playerState = PLAYER_REMOVE_SEEK_MAGNET_CW;
+		}
+		break;
+
+	case PLAYER_REMOVE_SEEK_MAGNET_CW:
+		if(magnetDetected) {
+			stepper.stop();
+			servo.up();
+			playerState = PLAYER_REMOVE_LIFT_NEEDLE;
+		}
+		break;
+
+	case PLAYER_REMOVE_LIFT_NEEDLE:
+		if(!servo.is_moving()) {
+			stepper.turn_by(DEG_HOME, STEPPER_COUNTER_CLOCKWISE);
+			playerState = PLAYER_REMOVE_RETURN_CCW;
+		}
+		break;
+
+	case PLAYER_REMOVE_RETURN_CCW:
+		if(!stepper.is_turning()) {
+			playerState = PLAYER_IDLE;
+			Serial.println("State: Idle");
+		}
+		break;
+	}
+}
 
 void loop()
 {
 	timestamp currentTime = millis();
 
-	const int angle = 50;
-
-	bool lift = buttonLift.buttonSignal(currentTime);
+	// bool lift = buttonLift.buttonSignal(currentTime);
 	bool turnLeft = buttonTurnLeft.buttonSignal(currentTime);
 	bool turnRight = buttonTurnRight.buttonSignal(currentTime);
 	bool magnet = hallSensor.magnetEnterSignal(currentTime);
 
 	if(turnRight) {
-		Serial.println("Lift");
-		stepper.turn_by(angle, STEPPER_CLOCKWISE);
+		player_start_place();
 	}
 
 	if(turnLeft) {
-		Serial.println("Turn");
-		stepper.turn_by(angle, STEPPER_COUNTER_CLOCKWISE);
-	}
-
-	if(lift) {
-		Serial.println("Lift");
-		servo.toggle();
+		player_start_remove();
 	}
 
 	if(magnet) {
 		Serial.println("Magnet");
 	}
 
-	stepper.update(micros());
-	servo.update(currentTime);
+	player_update(currentTime, magnet);
 }

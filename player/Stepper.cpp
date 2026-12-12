@@ -115,14 +115,16 @@ class Stepper
 			delayMicroseconds(STEPPER_EDGE_INTERVAL_US);
 		}
 	}
+	bool is_turning() const { return _turningTo.isTurning; }
 
 	void turn_by(int angle, StepperDirection direction)
 	{
-		// Calculate the number of steps needed to reach the desired angle
-		const int steps = (angle * STEPS_PER_REVOLUTION) / 360;
+		const int steps
+			= (static_cast<long>(angle) * STEPS_PER_REVOLUTION) / 360;
 		set_direction(direction);
 		_turningTo.isTurning = true;
 		_turningTo.stepsLeft = steps;
+		_lastTransition = 0;
 		_state = STEPPER_PULSE_LOW;
 	}
 
