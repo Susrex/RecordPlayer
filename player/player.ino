@@ -54,13 +54,30 @@ Button buttonTurnRight;
 HallSensor hallSensor;
 PlayerState playerState;
 
+/**
+ * @brief Blocking call to home the player (servo up, stepper to home position)
+ */
+void player_home()
+{
+	Serial.println("Homing...");
+	servo.up();
+	while(servo.is_moving()) {
+		servo.update(millis());
+	}
+
+	stepper.turn_by(DEG_HOME, STEPPER_COUNTER_CLOCKWISE);
+	while(stepper.is_turning()) {
+		stepper.update(micros());
+	}
+	Serial.println("State: Idle");
+}
+
 void setup()
 {
 	Serial.begin(9600);
 
 	servo.init(SERVO_PIN);
 	servo.set_speed(20);
-	servo.up();
 
 	buttonLift.init(BUTTON_LIFT_PIN);
 	buttonTurnRight.init(BUTTON_TURN_RIGHT_PIN);
@@ -72,6 +89,7 @@ void setup()
 	hallSensor.init(HALL_SENSOR_PIN, HIGH);
 
 	playerState = PLAYER_IDLE;
+	player_home();
 }
 
 void player_start_place()
@@ -80,8 +98,8 @@ void player_start_place()
 		return;
 	}
 	Serial.println("Action: Place");
-	stepper.turn_by(DEG_HOME, STEPPER_COUNTER_CLOCKWISE);
-	playerState = PLAYER_PLACE_HOME_CCW;
+	stepper.turn_by(DEG_VINIL, STEPPER_CLOCKWISE);
+	playerState = PLAYER_PLACE_MOVE_TO_VINYL_CW;
 }
 
 void player_start_remove()
@@ -90,8 +108,8 @@ void player_start_remove()
 		return;
 	}
 	Serial.println("Action: Remove");
-	stepper.turn_by(DEG_HOME, STEPPER_COUNTER_CLOCKWISE);
-	playerState = PLAYER_REMOVE_HOME_CCW;
+	stepper.turn(STEPPER_CLOCKWISE);
+	playerState = PLAYER_REMOVE_SEEK_MAGNET_CW;
 }
 
 void player_update(timestamp currentTime, bool magnetDetected)
@@ -105,13 +123,6 @@ void player_update(timestamp currentTime, bool magnetDetected)
 		break;
 
 	// --- 1. PLACE SEQUENCE ---
-	case PLAYER_PLACE_HOME_CCW:
-		if(!stepper.is_turning()) {
-			stepper.turn_by(DEG_VINIL, STEPPER_CLOCKWISE);
-			playerState = PLAYER_PLACE_MOVE_TO_VINYL_CW;
-		}
-		break;
-
 	case PLAYER_PLACE_MOVE_TO_VINYL_CW:
 		if(!stepper.is_turning()) {
 			servo.down();
@@ -134,13 +145,6 @@ void player_update(timestamp currentTime, bool magnetDetected)
 		break;
 
 	// --- 2. REMOVE SEQUENCE ---
-	case PLAYER_REMOVE_HOME_CCW:
-		if(!stepper.is_turning()) {
-			stepper.turn(STEPPER_CLOCKWISE);
-			playerState = PLAYER_REMOVE_SEEK_MAGNET_CW;
-		}
-		break;
-
 	case PLAYER_REMOVE_SEEK_MAGNET_CW:
 		if(magnetDetected) {
 			stepper.stop();
