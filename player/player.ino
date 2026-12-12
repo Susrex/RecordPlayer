@@ -7,13 +7,13 @@
 #include <Servo.h>
 
 // Pins
-constexpr byte SERVO_PIN = 9;
-constexpr byte BUTTON_TURN_RIGHT_PIN = 2;
-constexpr byte BUTTON_TURN_LEFT_PIN = 3;
-constexpr byte BUTTON_LIFT_PIN = 4;
-constexpr byte STEPPER_STEP_PIN = 10;
-constexpr byte STEPPER_DIR_PIN = 11;
-constexpr byte HALL_SENSOR_PIN = 5;
+constexpr byte SERVO_PIN = 8;
+constexpr byte BUTTON_TURN_RIGHT_PIN = 11;
+constexpr byte BUTTON_TURN_LEFT_PIN = 12;
+constexpr byte BUTTON_LIFT_PIN = 10;
+constexpr byte STEPPER_STEP_PIN = 6;
+constexpr byte STEPPER_DIR_PIN = 7;
+constexpr byte HALL_SENSOR_PIN = 9;
 
 // Components
 AsyncServo servo;
