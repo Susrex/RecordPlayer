@@ -52,8 +52,8 @@ const float SERVO_DOWN_SPEED   = 20.0;     // deg/s, slow = gentle needle drop
 // ===========================================================================
 
 // --------------------------------- PINS ------------------------------------
-const uint8_t PIN_BTN_PLAY   = 2;
-const uint8_t PIN_HALL       = 3;    // INT1
+const uint8_t PIN_BTN_PLAY   = 13;
+const uint8_t PIN_HALL       = 9;    // INT1
 const uint8_t PIN_PAN_EN     = 4;
 const uint8_t PIN_PAN_STEP   = 5;
 const uint8_t PIN_PAN_DIR    = 6;
@@ -61,8 +61,8 @@ const uint8_t PIN_PLAT_EN    = 7;
 const uint8_t PIN_PLAT_DIR   = 8;
 const uint8_t PIN_SERVO      = 9;    // PB1, driven from the Timer2 interrupt
 const uint8_t PIN_PLAT_STEP  = 10;   // fixed: Timer1 OC1B
-const uint8_t PIN_BTN_LIFT   = A0;
-const uint8_t PIN_BTN_LEFT   = A1;
+const uint8_t PIN_BTN_LIFT   = 12;
+const uint8_t PIN_BTN_LEFT   = 11;
 const uint8_t PIN_BTN_RIGHT  = A2;
 const uint8_t PIN_LED        = 13;
 
