@@ -1,6 +1,7 @@
 #include "AsyncServo.cpp"
 #include "HallSensor.cpp"
 #include "Platter.h"
+#include "SpeedSensor.h"
 #include "Stepper.cpp"
 #include "button.cpp"
 #include "constants.h"
@@ -19,6 +20,7 @@ constexpr byte BUTTON_PLATTER_PIN = 3;
 constexpr byte PLATTER_STEP_PIN = 4;
 constexpr byte PLATTER_EN_PIN = 5;
 constexpr byte PLATTER_DIR_PIN = 13; // also the on-board LED
+constexpr byte SPEED_HALL_PIN = 2; // speed hall sensor, interrupt pin
 
 // Config
 /**
@@ -59,6 +61,7 @@ Button buttonTurnRight;
 HallSensor hallSensor;
 Button buttonPlatter;
 Platter platter;
+SpeedSensor speedSensor;
 PlayerState playerState;
 
 /**
@@ -98,6 +101,7 @@ void setup()
 	stepper.set_speed(10);
 
 	hallSensor.init(HALL_SENSOR_PIN, HIGH);
+	speedSensor.init(SPEED_HALL_PIN, PLATTER_RPM);
 
 	playerState = PLAYER_IDLE;
 	player_home();
@@ -209,4 +213,15 @@ void loop()
 
 	player_update(currentTime, magnet);
 	platter.update(micros());
+
+	if(speedSensor.newTurn() && platter.is_running()) {
+		Serial.print("Platter rpm: ");
+		Serial.println(speedSensor.rpm(), 3);
+		if(fabs(speedSensor.errorPct()) < 5.0) {
+			const float f = 1.0 + 0.5 * speedSensor.errorPct() / 100.0;
+			noInterrupts();
+			platterPeriodQ16 = (uint32_t)(platterPeriodQ16 * f);
+			interrupts();
+		}
+	}
 }
