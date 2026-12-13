@@ -1,52 +1,43 @@
-# RecordPlayer
+# DIY Record Player
 
-DIY vinyl record player
+Belt-drive record player with an automatic tonearm, built for *How to Make (Almost) Anything* at ITU (Autumn 2026).
+Group Agrofert: Marek Joukl, Rafael Rohal, Vojtěch Susický.
 
-## Tasks
+## Folders
 
-### Mechanism
+| Folder | Contents |
+|---|---|
+| `recordplayer/` | Final Arduino code (upload this) |
+| `design/` | 3D-print files (STL), laser-cut files (DXF), Fusion assembly, BOM |
+| `results/` | Platter speed test data and graph |
+| `report/` | Report (LaTeX) |
 
-- [ ] Design mechanism for rotating the vinyl record
-- [ ] Design mechanism for lifting needle arm
-- [ ] Design mechanism for rotating the needle arm
+## Upload
 
-### Other
+1. Open `recordplayer/recordplayer.ino` in the Arduino IDE.
+2. Install the **Servo** library (Library Manager).
+3. Board: Arduino Uno. Upload.
+4. Serial Monitor: 9600 baud.
 
-- [ ] assembly, how will it look?
+## Buttons
 
-## Parts
+| Button | Pin | Action |
+|---|---|---|
+| Platter | D3 | Start / stop the platter |
+| Place | D11 | Put the needle on the record |
+| Remove | D12 | Lift the needle and return the arm home |
 
-- [ ] Stepper (lab)
-- [ ] TMC2209 stepper driver (lab)
-- [ ] Elastic belt (round or flat)
-- [ ] Needle - Marek
-- [ ] Bearing (lab)
-- [ ] Tonearm (3d Print)
-- [ ] Counterweight
-- [ ] Servo for lifting (lab)
-- [ ] Sensors - speed, angle (lab)
-- [ ] Buttons (lab)
-- [ ] Arduino (lab)
-- [ ] Power supply (lab)
-- [ ] Amplifier
-- [ ] Speakers
-- [ ]
-- [ ]
-- [ ]
-- [ ]
+## Pins
 
-## Parts to buy
+| Pin | Connected to |
+|---|---|
+| D2 | Speed hall sensor |
+| D3 | Platter button |
+| D4 / D5 / D13 | Platter driver STEP / EN / DIR |
+| D6 / D7 | Tonearm driver STEP / DIR |
+| D8 | Servo |
+| D9 | Tonearm hall sensor |
+| D10 | Lift button (not used) |
+| D11 / D12 | Place / Remove buttons |
 
-- [ ] Amplifier
-- [ ] Aluminum tube/rod
-- [ ] Rubber belt (flat, ~3mm wide)
-
-## Speed detection
-
-We check the platter speed with a hall sensor. A small magnet is glued under the platter, and the sensor sits on the plinth below it. Every time the magnet passes, the sensor sends one pulse, so one pulse means one revolution. We measure the time between pulses to get the speed: 1.8 seconds per revolution at 33⅓ RPM, 1.33 seconds at 45 RPM.
-
-## Drive and Platter
-
-## Lifting mechanism
-
-## Electronics + sensors
+Power: 12 V to the stepper drivers and the Arduino VIN. Sensors, servo and driver logic on 5 V.
