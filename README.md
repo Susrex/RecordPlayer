@@ -8,14 +8,14 @@ Joukl, Rafael Rohal, Vojtěch Susický.
 
 | Folder | Contents |
 |---|---|
-| `recordplayer/` | Final Arduino code (upload this) |
-| `design/` | 3D-print files (STL), laser-cut files (DXF), Fusion assembly, BOM |
+| `player/` | Arduino code (upload this) |
+| `design/` | 3D-print files (STL, STEP), laser-cut files (DXF), Fusion assembly, drawings, BOM |
 | `results/` | Platter speed test data and graph |
 | `report/` | Report (LaTeX) |
 
 ## Upload
 
-1. Open `recordplayer/recordplayer.ino` in the Arduino IDE.
+1. Open `player/player.ino` in the Arduino IDE.
 2. Install the **Servo** library (Library Manager).
 3. Board: Arduino Uno. Upload.
 4. Serial Monitor: 9600 baud.
@@ -37,7 +37,7 @@ Joukl, Rafael Rohal, Vojtěch Susický.
 | D4 / D5 / D13 | Platter driver STEP / EN / DIR |
 | D6 / D7 | Tonearm driver STEP / DIR |
 | D8 | Servo |
-| D9 | Tonearm hall sensor |
+| A0 | Tonearm hall sensor (analog) |
 | D10 | Lift button (not used) |
 | D11 / D12 | Place / Remove buttons |
 
