@@ -45,15 +45,12 @@
 %%                    bare_jrnl_compsoc.tex, bare_jrnl_transmag.tex
 %%*************************************************************************
 
-
 % *** Authors should verify (and, if needed, correct) their LaTeX system  ***
 % *** with the testflow diagnostic prior to trusting their LaTeX platform ***
 % *** with production work. IEEE's font choices and paper sizes can       ***
 % *** trigger bugs that do not appear when using other class files.       ***                          ***
 % The testflow support page is at:
 % http://www.michaelshell.org/tex/testflow/
-
-
 
 \documentclass[conference]{IEEEtran}
 % Some Computer Society conferences also require the compsoc mode option,
@@ -63,13 +60,8 @@
 % manually specify the path to it like:
 % \documentclass[conference]{../sty/IEEEtran}
 
-
-
-
-
 % Some very useful LaTeX packages include:
 % (uncomment the ones you want to load)
-
 
 % *** MISC UTILITY PACKAGES ***
 %
@@ -89,11 +81,6 @@
 % When switching from latex to pdflatex and vice-versa, the compiler may
 % have to be run twice to clear warning/error messages.
 
-
-
-
-
-
 % *** CITATION PACKAGES ***
 %
 %\usepackage{cite}
@@ -112,31 +99,26 @@
 % http://www.ctan.org/tex-archive/macros/latex/contrib/cite/
 % The documentation is contained in the cite.sty file itself.
 
-
-
-
-
-
 % *** GRAPHICS RELATED PACKAGES ***
 %
 \ifCLASSINFOpdf
-  \usepackage[pdftex]{graphicx}
-  % declare the path(s) where your graphic files are
-  \graphicspath{{figures/}}
-  \usepackage{pdfpages}
-  % and their extensions so you won't have to specify these with
-  % every instance of \includegraphics
-  % \DeclareGraphicsExtensions{.pdf,.jpeg,.png}
+\usepackage[pdftex]{graphicx}
+% declare the path(s) where your graphic files are
+\graphicspath{{figures/}}
+\usepackage{pdfpages}
+% and their extensions so you won't have to specify these with
+% every instance of \includegraphics
+% \DeclareGraphicsExtensions{.pdf,.jpeg,.png}
 \else
-  % or other class option (dvipsone, dvipdf, if not using dvips). graphicx
-  % will default to the driver specified in the system graphics.cfg if no
-  % driver is specified.
-  % \usepackage[dvips]{graphicx}
-  % declare the path(s) where your graphic files are
-  % \graphicspath{{../eps/}}
-  % and their extensions so you won't have to specify these with
-  % every instance of \includegraphics
-  % \DeclareGraphicsExtensions{.eps}
+% or other class option (dvipsone, dvipdf, if not using dvips). graphicx
+% will default to the driver specified in the system graphics.cfg if no
+% driver is specified.
+% \usepackage[dvips]{graphicx}
+% declare the path(s) where your graphic files are
+% \graphicspath{{../eps/}}
+% and their extensions so you won't have to specify these with
+% every instance of \includegraphics
+% \DeclareGraphicsExtensions{.eps}
 \fi
 % graphicx was written by David Carlisle and Sebastian Rahtz. It is
 % required if you want graphics, photos, etc. graphicx.sty is already
@@ -158,10 +140,6 @@
 % You can find documentation about the pdfTeX application at:
 % http://www.tug.org/applications/pdftex
 
-
-
-
-
 % *** MATH PACKAGES ***
 %
 %\usepackage[cmex10]{amsmath}
@@ -180,10 +158,6 @@
 % does. amsmath.sty is already installed on most LaTeX systems. The latest
 % version and documentation can be obtained at:
 % http://www.ctan.org/tex-archive/macros/latex/required/amslatex/math/
-
-
-
-
 
 % *** SPECIALIZED LIST PACKAGES ***
 %
@@ -204,9 +178,6 @@
 % algorithmicx.sty package by Szasz Janos:
 % http://www.ctan.org/tex-archive/macros/latex/contrib/algorithmicx/
 
-
-
-
 % *** ALIGNMENT PACKAGES ***
 %
 %\usepackage{array}
@@ -220,13 +191,9 @@
 % latest version and documentation can be obtained at:
 % http://www.ctan.org/tex-archive/macros/latex/required/tools/
 
-
 % IEEEtran contains the IEEEeqnarray family of commands that can be used to
 % generate multiline equations as well as matrices, tables, etc., of high
 % quality.
-
-
-
 
 % *** SUBFIGURE PACKAGES ***
 %\ifCLASSOPTIONcompsoc
@@ -251,9 +218,6 @@
 % The latest version and documentation of subfig.sty can be obtained at:
 % http://www.ctan.org/tex-archive/macros/latex/contrib/subfig/
 
-
-
-
 % *** FLOAT PACKAGES ***
 %
 %\usepackage{fixltx2e}
@@ -265,7 +229,6 @@
 % single column figure to be placed prior to an earlier double column
 % figure. The latest version and documentation can be found at:
 % http://www.ctan.org/tex-archive/macros/latex/base/
-
 
 %\usepackage{stfloats}
 % stfloats.sty was written by Sigitas Tolusis. This package gives LaTeX2e
@@ -293,9 +256,6 @@
 % The latest version can be found at:
 % http://www.ctan.org/tex-archive/macros/latex/contrib/dblfloatfix/
 
-
-
-
 % *** PDF, URL AND HYPERLINK PACKAGES ***
 %
 %\usepackage{url}
@@ -305,21 +265,16 @@
 % http://www.ctan.org/tex-archive/macros/latex/contrib/url/
 % Basically, \url{my_url_here}.
 
-
-
-
 % *** Do not adjust lengths that control margins, column widths, etc. ***
 % *** Do not use packages that alter fonts (such as pslatex).         ***
 % There should be no need to do such things with IEEEtran.cls V1.6 and later.
 % (Unless specifically asked to do so by the journal or conference you plan
 % to submit to, of course. )
 
-
 % correct bad hyphenation here
 \usepackage{booktabs}
 
 \hyphenation{op-tical net-works semi-conduc-tor}
-
 
 \begin{document}
 %
@@ -332,21 +287,23 @@
 \title{DIY Belt-Drive Record Player with Automatic Tonearm}
 
 \author{\IEEEauthorblockN{Marek Joukl, Rafael Rohal, Vojt\v{e}ch Susick\'{y}}
-\IEEEauthorblockA{How to Make (Almost) Anything, IT University of Copenhagen\\
-Group Agrofert}}
+    \IEEEauthorblockA{How to Make (Almost) Anything, IT University of
+        Copenhagen\\ Group Agrofert}}
 
 \maketitle
 
 % As a general rule, do not put math, special symbols or citations
 % in the abstract
 \begin{abstract}
-This project presents a simple DIY record player built using basic manufacturing techniques such as 3D printing and laser cutting running on single Arduino Uno microcontroller. A motor turns the platter through a belt and a sensor keeps the speed right. On top of this, the record player allows to automatically operate the tonearm by lifting it and positioning on the record. 
+    This project presents a simple DIY record player built using basic
+    manufacturing techniques such as 3D printing and laser cutting running on
+    single Arduino Uno microcontroller. A motor turns the platter through a belt
+    and a sensor keeps the speed right. On top of this, the record player allows
+    to automatically operate the tonearm by lifting it and positioning on the
+    record.
 \end{abstract}
 
 % no keywords
-
-
-
 
 % For peer review papers, you can put extra information on the cover
 % page as needed:
@@ -358,70 +315,79 @@ This project presents a simple DIY record player built using basic manufacturing
 % creates the second title. It will be ignored for other modes.
 \IEEEpeerreviewmaketitle
 
-
-
 \section{Introduction}
-Vinyl records are having a second wave. They survived cassettes, CDs, MP3s and online streaming, and many people buy and play records again today.
+Vinyl records are having a second wave. They survived cassettes, CDs, MP3s and
+online streaming, and many people buy and play records again today.
 
-Our motivation was personal. One of us works with vinyl records, and we were curious how a record player actually works. Records are also the main topic of our research project, in which we try to detect scratches and the condition of a record from a photo. Thus, building a record player was a natural next step.
+Our motivation was personal. One of us works with vinyl records, and we were
+curious how a record player actually works. Records are also the main topic of
+our research project, in which we try to detect scratches and the condition of a
+record from a photo. Thus, building a record player was a natural next step.
 
-The goal was to build a working record player with basic manufacturing techniques, making it affordable and fun project. The reason for additional features such as automatic tonearm or speed adjustment with a sensor was practice and apply theory taught in HTMAA course.
+The goal was to build a working record player with basic manufacturing
+techniques, making it affordable and fun project. The reason for additional
+features such as automatic tonearm or speed adjustment with a sensor was
+practice and apply theory taught in HTMAA course.
 
 \section{Background}
-TODO: earlier DIY record players (e.g.\ the ITU DIY record player from 2022), commercial turntables, what we reused and what we designed.
+TODO: earlier DIY record players (e.g.\ the ITU DIY record player from 2022),
+commercial turntables, what we reused and what we designed.
 
 \section{Requirements}
-TODO: speed accuracy at $33\frac{1}{3}$ and 45 RPM, automatic needle placement and removal, safety (12\,V).
+
+TODO: speed accuracy at $33\frac{1}{3}$ and 45 RPM, automatic needle placement
+and removal, safety (12\,V).
 
 \section{Description}
 
 \subsection{Mechanics}
-TODO: board, platter, spindle and bearings, belt drive and pulley, tonearm, lift mechanism. Alternatives we considered.
+
+TODO: board, platter, spindle and bearings, belt drive and pulley, tonearm, lift
+mechanism. Alternatives we considered.
 
 \subsection{Electronics}
-TODO: Arduino Uno, stepper drivers, motors, servo, hall sensors, buttons, audio chain.
+
+TODO: Arduino Uno, stepper drivers, motors, servo, hall sensors, buttons, audio
+chain.
 
 \subsection{Firmware}
-TODO: platter step timer, speed sensor interrupt and speed correction, tonearm state machine.
+
+TODO: platter step timer, speed sensor interrupt and speed correction, tonearm
+state machine.
 
 \section{Results}
 
 \begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{platter_speed_33rpm.png}
-\caption{Platter speed error at $33\frac{1}{3}$ RPM, without correction and with hall-sensor auto correction.}
-\label{fig:speed}
+    \centering
+    \includegraphics[width=\columnwidth]{platter_speed_33rpm.png}
+    \caption{Platter speed error at $33\frac{1}{3}$ RPM, without correction and
+        with hall-sensor auto correction.}
+    \label{fig:speed}
 \end{figure}
 
 \begin{table}[t]
-\centering
-\caption{Platter speed at $33\frac{1}{3}$ RPM}
-\label{tab:speed}
-\begin{tabular}{lrrr}
-\toprule
- & Mean RPM & Error & SD \\
-\midrule
-No correction & 33.452 & +0.36\,\% & 0.016 \\
-Auto correction & 33.332 & $-$0.003\,\% & 0.019 \\
-\bottomrule
-\end{tabular}
+    \centering
+    \caption{Platter speed at $33\frac{1}{3}$ RPM}
+    \label{tab:speed}
+    \begin{tabular}{lrrr}
+        \toprule
+                        & Mean RPM &        Error &    SD \\
+        \midrule
+        No correction   &   33.452 &    +0.36\,\% & 0.016 \\
+        Auto correction &   33.332 & $-$0.003\,\% & 0.019 \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
-TODO: describe the tests and results (Fig.~\ref{fig:speed}, Table~\ref{tab:speed}), tonearm tests.
+TODO: describe the tests and results (Fig.~\ref{fig:speed},
+Table~\ref{tab:speed}), tonearm tests.
 
 \section{Discussion}
 TODO: strengths, shortcomings, improvements, changes for mass production.
 
-
-
 \section*{Acknowledgment}
 
-
 TODO
-
-
-
-
 
 % trigger a \newpage just before the given reference
 % number - used to balance the columns on the last page
@@ -447,8 +413,8 @@ TODO
 % (used to reserve space for the reference number labels box)
 \begin{thebibliography}{1}
 
-\bibitem{todo}
-TODO: references, e.g.\ the ITU DIY record player project (2022).
+    \bibitem{todo}
+    TODO: references, e.g.\ the ITU DIY record player project (2022).
 
 \end{thebibliography}
 
@@ -456,18 +422,16 @@ TODO: references, e.g.\ the ITU DIY record player project (2022).
 \section{Annexes}
 
 \begin{figure}[h!]
-  \centering
-  \includegraphics[
-    page=1,
-    width=\textwidth,
-    height=0.8\textheight,
-    keepaspectratio
-  ]{../design/tonearm_lifter_drawing.pdf}
-  \caption{Technical drawing of the automatic tonearm lifter mechanism.}
-  \label{fig:tonearm_lifter}
+    \centering
+    \includegraphics[
+        page=1,
+        width=\textwidth,
+        height=0.8\textheight,
+        keepaspectratio
+    ]{../design/tonearm_lifter_drawing.pdf}
+    \caption{Technical drawing of the automatic tonearm lifter mechanism.}
+    \label{fig:tonearm_lifter}
 \end{figure}
 
 % that's all folks
 \end{document}
-
-
