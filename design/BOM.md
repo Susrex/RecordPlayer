@@ -25,6 +25,18 @@
 | 19 | Magnet, small neodymium | 1 | speed sensor | lab |
 | 20 | M3 grub screw + nut (hub) | 3 | | lab |
 | 21 | M3 screws, nuts, lock nuts (housing, pivot, hinge, legs, motor, hub) | ~30 | | lab |
+| 22 | NEMA stepper 14HS20-1504S (35x35x52)| 1 | | lab |
+| 23 | servo TGY1501 | 1 | | lab |
+| 24 | Lift arm | 1 | PLA, 3D printed | `design/3d_print/lift_arm.step` |
+| 25 | Lift arm circle cap | 1 | PLA, 3D printed | `design/3d_print/lift_arm_cicle_cap.step` |
+| 26 | Lift arm gate | 1 | PLA, 3D printed | `design/3d_print/lift_arm_gate.step` |
+| 27 | Lift circle | 1 | PLA, 3D printed | `design/3d_print/lift_circle.step` |
+| 28 | Platform bottom | 1 | PLA, 3D printed | `design/3d_print/platform_bottom.step` |
+| 29 | Platform top | 1 | PLA, 3D printed | `design/3d_print/platform_top.step` |
+| 30 | Stepper cap | 1 | PLA, 3D printed | `design/3d_print/stepper_cap.step` |
+| 31 | Stepper case | 1 | PLA, 3D printed | `design/3d_print/stepper_case.step` |
+| 32 | Stepper coupling | 1 | PLA, 3D printed | `design/3d_print/stepper_coupling.step` |
+| 33 | Stepper stand | 1 | PLA, 3D printed | `design/3d_print/stepper_stand.step` |
 
 ## Electronics
 
@@ -32,10 +44,10 @@
 |---|---|---|---|
 | 1 | Arduino Uno | 1 | controller |
 | 2 | Stepper motor NEMA 17 | 1 | platter drive |
-| 3 | Stepper driver A4988 | 1 | platter motor |
-| 4 | Hall sensor module HW-484 | 1 | platter speed |
-| 5 | Push button | 1 | platter start / stop |
-| 6 | Capacitor 100 µF | 1 | driver motor supply |
+| 3 | Stepper driver A4988 | 2 | platter motor, rotation of tonearm lifter |
+| 4 | Hall sensor module HW-484 | 2 | platter speed, detection of tonearm |
+| 5 | Push button | 3 | platter start / stop, place and remove tonearm |
+| 6 | Capacitor 100 µF | 2 | driver motor supply |
 | 7 | 12 V DC power supply + DC jack | 1 | motors and Arduino |
 | 8 | Breadboard + jumper wires | 1 | wiring |
 
@@ -48,5 +60,3 @@
 | 3 | RCA cable (one end cut and soldered) | 1 | tonearm to preamp |
 | 4 | Phono preamp (MM / RIAA) | 1 | |
 | 5 | Active speakers with RCA input | 1 pair | |
-
-The lift and pan mechanism (and its stepper, driver, servo, hall sensor and buttons) is listed separately by Vojtěch.
