@@ -15,7 +15,7 @@ constexpr byte BUTTON_TURN_LEFT_PIN = 12;
 constexpr byte BUTTON_LIFT_PIN = 10;
 constexpr byte STEPPER_STEP_PIN = 6;
 constexpr byte STEPPER_DIR_PIN = 7;
-constexpr byte HALL_SENSOR_PIN = 9;
+constexpr byte HALL_SENSOR_PIN = A0;
 constexpr byte BUTTON_PLATTER_PIN = 3;
 constexpr byte PLATTER_STEP_PIN = 4;
 constexpr byte PLATTER_EN_PIN = 5;
@@ -100,7 +100,7 @@ void setup()
 	stepper.init(STEPPER_STEP_PIN, STEPPER_DIR_PIN);
 	stepper.set_speed(3);
 
-	hallSensor.init(HALL_SENSOR_PIN, HIGH);
+	hallSensor.init(HALL_SENSOR_PIN);
 	speedSensor.init(SPEED_HALL_PIN, PLATTER_RPM);
 
 	playerState = PLAYER_IDLE;
