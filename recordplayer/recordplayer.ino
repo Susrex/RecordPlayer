@@ -20,7 +20,7 @@ constexpr byte BUTTON_PLATTER_PIN = 3;
 constexpr byte PLATTER_STEP_PIN = 4;
 constexpr byte PLATTER_EN_PIN = 5;
 constexpr byte PLATTER_DIR_PIN = 13; // also the on-board LED
-constexpr byte SPEED_HALL_PIN = 2; // speed hall sensor, interrupt pin
+constexpr byte SPEED_HALL_PIN = 2;	 // speed hall sensor, interrupt pin
 
 // Config
 /**
@@ -98,7 +98,7 @@ void setup()
 	buttonTurnLeft.init(BUTTON_TURN_LEFT_PIN);
 
 	stepper.init(STEPPER_STEP_PIN, STEPPER_DIR_PIN);
-	stepper.set_speed(10);
+	stepper.set_speed(3);
 
 	hallSensor.init(HALL_SENSOR_PIN, HIGH);
 	speedSensor.init(SPEED_HALL_PIN, PLATTER_RPM);
@@ -161,7 +161,6 @@ void player_update(timestamp currentTime, bool magnetDetected)
 
 	// --- 2. REMOVE SEQUENCE ---
 	case PLAYER_REMOVE_SEEK_MAGNET_CW:
-		stepper.set_speed(3);
 		if(magnetDetected) {
 			stepper.stop();
 			servo.up();
@@ -189,11 +188,14 @@ void loop()
 {
 	timestamp currentTime = millis();
 
+	bool magnetDetected = hallSensor.magnetEnterSignal(currentTime);
+
 	// bool lift = buttonLift.buttonSignal(currentTime);
 	bool turnLeft = buttonTurnLeft.buttonSignal(currentTime);
 	bool turnRight = buttonTurnRight.buttonSignal(currentTime);
-	bool magnet = hallSensor.magnetEnterSignal(currentTime);
 	bool platterToggle = buttonPlatter.buttonSignal(currentTime);
+
+	bool magnet = hallSensor.isMagnetPresent();
 
 	if(turnRight) {
 		player_start_place();
@@ -203,7 +205,7 @@ void loop()
 		player_start_remove();
 	}
 
-	if(magnet) {
+	if(magnetDetected) {
 		Serial.println("Magnet");
 	}
 
