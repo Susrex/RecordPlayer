@@ -27,7 +27,7 @@ constexpr byte SPEED_HALL_PIN = 2;	 // speed hall sensor, interrupt pin
  * @brief How many degrees to turn when placing the needle on the vinyl from
  * home
  */
-constexpr int DEG_VINIL = 25;
+constexpr int DEG_VINIL = 18;
 
 /**
  * @brief How many degrees to turn when homing
@@ -35,6 +35,7 @@ constexpr int DEG_VINIL = 25;
  * There is no sensor to detect the position... Using fixed angle instead.
  */
 constexpr int DEG_HOME = 45;
+constexpr int HALL_SENSOR_THRESHOLD = 511;
 
 enum PlayerState {
 	PLAYER_IDLE,
@@ -100,7 +101,7 @@ void setup()
 	stepper.init(STEPPER_STEP_PIN, STEPPER_DIR_PIN);
 	stepper.set_speed(3);
 
-	hallSensor.init(HALL_SENSOR_PIN);
+	hallSensor.init(HALL_SENSOR_PIN, HALL_SENSOR_THRESHOLD);
 	speedSensor.init(SPEED_HALL_PIN, PLATTER_RPM);
 
 	playerState = PLAYER_IDLE;
