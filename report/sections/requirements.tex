@@ -1,4 +1,31 @@
 \section{Requirements}
 
-TODO: speed accuracy at $33\frac{1}{3}$ and 45 RPM, automatic needle placement
-and removal, safety (12\,V).
+To achieve reliable playback while keeping the build accessible for rapid
+prototyping, the record player was designed around five core requirements:
+
+\begin{itemize}
+    \item \textbf{Rotational speed:} The platter should support the two standard
+          vinyl playback speeds of $33\frac{1}{3}$\,RPM (12-inch LPs) and
+          45\,RPM (7-inch singles). The drift from the nominal should not be
+          audible.
+
+    \item \textbf{Tonearm Placement:} The tonearm must support both manual and
+          automatic placement. Automatic placement must position the stylus
+          accurately in the record's lead-in groove without bouncing or causing
+          damage to the record or stylus.
+
+    \item \textbf{Tonearm Removal:} The tonearm must support both manual and
+          automatic removal. Automatic removal must lift the stylus cleanly from
+          the record and return it to the resting cradle without dragging across
+          or causing damage to the record or stylus.
+
+    \item \textbf{Electrical Safety:} The entire system must operate exclusively
+          on a $12V$ DC extra-low-voltage supply. Using an external $12V$ power
+          adapter eliminates exposure to hazardous AC mains voltage during
+          assembly, testing, and operation.
+
+    \item \textbf{Accessible fabrication} Structural and mechanical parts must
+          be manufacturable using standard 3D printing and laser cutting, with
+          all sensing, speed control, and tonearm actuation coordinated by a
+          single Arduino microcontroller.
+\end{itemize}
