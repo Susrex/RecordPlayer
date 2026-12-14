@@ -123,6 +123,7 @@
   \usepackage[pdftex]{graphicx}
   % declare the path(s) where your graphic files are
   \graphicspath{{figures/}}
+  \usepackage{pdfpages}
   % and their extensions so you won't have to specify these with
   % every instance of \includegraphics
   % \DeclareGraphicsExtensions{.pdf,.jpeg,.png}
@@ -451,8 +452,20 @@ TODO: references, e.g.\ the ITU DIY record player project (2022).
 
 \end{thebibliography}
 
+\onecolumn
+\section{Annexes}
 
-
+\begin{figure}[h!]
+  \centering
+  \includegraphics[
+    page=1,
+    width=\textwidth,
+    height=0.8\textheight,
+    keepaspectratio
+  ]{../design/tonearm_lifter_drawing.pdf}
+  \caption{Technical drawing of the automatic tonearm lifter mechanism.}
+  \label{fig:tonearm_lifter}
+\end{figure}
 
 % that's all folks
 \end{document}
