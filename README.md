@@ -1,7 +1,8 @@
 # DIY Record Player
 
-Belt-drive record player with an automatic tonearm, built for *How to Make (Almost) Anything* at ITU (Autumn 2026).
-Group Agrofert: Marek Joukl, Rafael Rohal, Vojtěch Susický.
+Belt-drive record player with an automatic tonearm, built for
+*How to Make (Almost) Anything* at ITU (Autumn 2026). Group Agrofert: Marek
+Joukl, Rafael Rohal, Vojtěch Susický.
 
 ## Folders
 
@@ -40,4 +41,10 @@ Group Agrofert: Marek Joukl, Rafael Rohal, Vojtěch Susický.
 | D10 | Lift button (not used) |
 | D11 / D12 | Place / Remove buttons |
 
-Power: 12 V to the stepper drivers and the Arduino VIN. Sensors, servo and driver logic on 5 V.
+Power: 12 V to the stepper drivers and the Arduino VIN. Sensors, servo and
+driver logic on 5 V.
+
+## Demo
+
+View the raiser mechanism on
+[onshape](https://cad.onshape.com/documents/d6987aba300cc9671b511a26/w/65ffa4a2319595805856e172/e/c33e902d053f670968233817?renderMode=0&uiState=6b1fe9ac9c8bb8a63ddb3d95)
