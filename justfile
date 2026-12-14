@@ -53,3 +53,7 @@ arduino-monitor:
 
 [no-cd]
 arduino-debug project=".": (arduino-upload project) arduino-monitor
+
+[working-directory("report")]
+report:
+    latexmk --pdf
