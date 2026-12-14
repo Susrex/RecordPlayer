@@ -1,16 +1,107 @@
 \section{Description}
 
-\subsection{Mechanics}
+IMHO deleni Mechanics, Electronics, Firmware nema smysl... tak jsem to zmenil
+
+The record player consist of two main mechanisms. The platter with tonearm and
+tonearm lifter which allows automatic tonearm placement and removal.
+
+\subsection{Platter and Tonearm}
 
 TODO: board, platter, spindle and bearings, belt drive and pulley, tonearm, lift
 mechanism. Alternatives we considered.
 
-\subsection{Electronics}
-
 TODO: Arduino Uno, stepper drivers, motors, servo, hall sensors, buttons, audio
 chain.
 
-\subsection{Firmware}
-
 TODO: platter step timer, speed sensor interrupt and speed correction, tonearm
 state machine.
+
+% \subsection{Tonearm lifter}
+%
+% The second major mechanism is the tonearm lifter. The mechanism is responsible
+% for placing the tonearm on the record and lifting it off when the record is
+% finished. It has two degrees of freedom - two motors.
+%
+% First it must rotate the tonearm to the correct position - the center of
+% rotation is located directly under the tonearm. This movement is controlled by a
+% stepper motor. Stepper motor is powered by external 12V power supply and
+% controlled by a stepper driver A4988. The stepper driver is controlled by the
+% Arduino Uno using two digital pins. The stepper rotates a platform on which a
+% servo is mounted.
+%
+% The sevro motor is responsible to lift the tonearm up and down. The rotation
+% movement of the servo is converted to linear using \emph{scotch yoke} mechanism.
+% The tonearm must be able to rotate freely in order to follow the groove of the
+% record. Therefor this mechanism in completely independent of the tonearm and it
+% only fixes the tonearm when it is lifted. Servo is powered by 5V from Arduino
+% Uno and controlled by one digital pin.
+%
+% The firmware for this mechanism is implemented as a state machine. The state
+% machine has 4 states for each movement resulting in 4 actions per movement. The
+% original position of the tonearm is lifted and rotated to the side - the side is
+% found by homing the stepper. The place action consist of these actions: rotate
+% clockwise 17deg, move down, counterclockwise. The remove action consist of these
+% actions: rotate clockwise until tonearm detected, move up, counterclockwise.
+%
+% Detection of the tonearm is done using a hall sensor. The hall sensor is mounted
+% on the liftarm fork and there is a magnet mounted on the tonearm. When the
+% tonearm is in the correct position, the hall sensor detects the magnetic field
+% and signals to the Arduino that the tonearm is in place. In order to detect the
+% tonearm analog signal from the hall sensor with a custom threshold is used. The
+% digital output was too unrealiable because the sensor is too far when the fork
+% is down...
+%
+% The firmware is fully asynchronous no blocking calls are used. In the
+% \texttt{loop()} each component is updated (if the update time interval has
+% passed). Even the servo motor must used update function because the default
+% speed of the servo is too fast and it can damage the record and or the
+% cartridge.
+\subsection{Tonearm Lifter}
+
+The second major subsystem is the automatic tonearm lifter, which places the
+stylus onto the record at the start of playback and lifts it clear once playback
+is stopped. The mechanism provides two degrees of freedom driven by separate
+actuators for horizontal positioning and vertical lifting.
+
+Horizontal positioning is driven by a stepper motor whose axis of rotation is
+aligned directly beneath the tonearm pivot. Powered by an external $12V$ supply
+and driven by an A4988 stepper driver via two digital pins on the Arduino Uno,
+the stepper rotates a mounting platform carrying the lifting servo.
+
+Vertical actuation is handled by a servo motor whose rotational motion is
+converted into linear travel via a \emph{Scotch yoke} mechanism. During
+playback, the tonearm must swing freely across the record groove without
+mechanical resistance; accordingly, the lifter is physically decoupled from the
+tonearm and engages it only while raised. The servo is powered by the Arduino
+Uno's $5V$ rail and controlled through a single PWM-capable digital pin.
+
+The lifter firmware is implemented as a finite-state machine (FSM) for both the
+placement and removal routines (three active motion steps per movement). At
+startup, the stepper homes the platform to a parked rest position clear of the
+tonearm:
+\begin{itemize}
+    \item \textbf{Placement sequence:} Rotate $17^\circ$ clockwise beneath the
+          tonearm, lower the fork to set the stylus gently onto the lead-in
+          groove, and rotate counterclockwise back to the parked position.
+    \item \textbf{Removal sequence:} Rotate clockwise until the tonearm is
+          detected, raise the fork to lift the stylus off the record, and return
+          counterclockwise to the parked position.
+\end{itemize}
+
+The stepper motor does not have a position feedback sensor, therefore it must be
+mounted with a mechanical hard stop to prevent over-rotation and finding the
+parked position.
+
+To locate the tonearm prior to lifting, a Hall-effect sensor is mounted on the
+lift-arm fork and paired with a permanent magnet attached to the tonearm. When
+the fork aligns beneath the tonearm, the sensor detects the magnetic field and
+signals the microcontroller. The increased air gap in the lowered position
+weakens the magnetic flux below the sensor's built-in digital switching
+threshold. Therefore the firmware reads the sensor's analog output and evaluates
+it against a calibrated software threshold.
+
+The entire firmware runs asynchronously without blocking calls. Inside the main
+\texttt{loop()}, each hardware component is polled and updated only when its
+designated time interval has elapsed. In particular, the servo position is
+incremented gradually through periodic updates rather than commanded in a single
+step, preventing rapid drops that could damage the stylus or vinyl surface.
