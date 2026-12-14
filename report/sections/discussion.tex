@@ -1,2 +1,16 @@
 \section{Discussion}
+
 TODO: strengths, shortcomings, improvements, changes for mass production.
+
+A stepper motor was selected to rotate the tonearm lifter platform primarily for
+its precise open-loop positioning. However, the lack of position feedback
+requires homing against a mechanical hard stop at startup, which introduces an
+initialization delay and creates a point of mechanical wear and potential
+failure over time. Adding a dedicated limit switch to detect the parked position
+would eliminate hard-stop impact and enable gentler, more repeatable homing.
+Future iterations could further improve reliability by replacing the open-loop
+drive with a closed-loop actuator—such as a stepper motor with an integrated
+encoder—to track absolute position and detect missed steps during operation.
+
+TODO: Chtelo by to dat nejaky feedback pomoci LED treba... Mozna uz by se nam to
+neveslo na arduion UNO ale nejaky volny pin tam asi byl...
