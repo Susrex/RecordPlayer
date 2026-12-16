@@ -2,16 +2,16 @@
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[page=1, trim=360 222 366 215, clip,
-        width=0.8\columnwidth]{assembly_drawing.pdf}
-    \caption{Assembly of the record player: 1 base, 2 platter and spindle,
-        3 drive, 4 tonearm, 5 tonearm lifter.}
+    \includegraphics[trim=500 262 28 140, clip,
+        width=\columnwidth]{record player final Drawing.pdf}
+    \caption{Assembly of the record player.}
     \label{fig:assembly}
 \end{figure}
 
 The record player consists of three main mechanisms: the belt-driven platter, the tonearm and
 tonearm lifter which allows automatic tonearm placement and removal
-(Fig.~\ref{fig:assembly}).
+(Fig.~\ref{fig:assembly}). The main bought parts are listed in
+Table~\ref{tab:bom} in the annex.
 
 \subsection{Platter and drive}
 
@@ -28,8 +28,11 @@ The platter is driven by a NEMA~17 stepper motor through a
 3\,mm round polyurethane belt. A stepper motor turns in small steps, which causes small
 vibrations. In a belt drive the motor is not connected directly to the platter, so
 the elastic belt absorbs most of this vibration~\cite{beltdrive,elliott}. A
-direct drive, as used in Project Orbit~\cite{orbit} that we used for an inspiration, would transfer the
-vibration directly and reduce the quality of the sound.  The belt was cut from a straight piece of cord about 5\,\% shorter than the belt path to achieve tension, and then melted together. The printed motor pulley
+direct drive, as used in Project Orbit~\cite{orbit} that we used for an inspiration\footnote{\raggedright ``We Created a WORKING 3D PRINTED RECORD PLAYER!'', \texttt{https://www.youtube.com/watch?v=hLgaS90CrcI}}, would transfer the
+vibration directly and reduce the quality of the sound. The earlier ITU DIY
+record player~\cite{itu2022} also used a belt, but with a DC motor, which was
+noisy at 33\,RPM and needed a PID controller to hold its speed. We chose a
+stepper motor, because its speed is set exactly by the step rate.  The belt was cut from a straight piece of cord about 5\,\% shorter than the belt path to achieve tension, and then melted together. The printed motor pulley
 (\O40\,mm at the belt) and the platter groove (\O295\,mm) give a ratio of
 7.375, so a motor speed of 246\,RPM gives 33$\frac{1}{3}$\,RPM.
 

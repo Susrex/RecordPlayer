@@ -1,7 +1,5 @@
 \section{Discussion}
 
-TODO: strengths, shortcomings, improvements, changes for mass production.
-
 A stepper motor was selected to rotate the tonearm lifter platform primarily for
 its precise open-loop positioning. However, the lack of position feedback
 requires homing against a mechanical hard stop at startup, which introduces an
@@ -11,6 +9,30 @@ would eliminate hard-stop impact and enable gentler, more repeatable homing.
 Future iterations could further improve reliability by replacing the open-loop
 drive with a closed-loop actuator—such as a stepper motor with an integrated
 encoder—to track absolute position and detect missed steps during operation.
+
+The platter and drive met their goals. With the hall-sensor correction, the
+platter keeps the correct speed without any manual tuning. The heavy platter,
+the belt drive and the stable hub make the platter turn smoothly with little
+vibration.
+
+The platter and drive also have limitations. The stepper motor is quite loud,
+and a quieter stepper driver would reduce this. The belt was melted together by
+hand, so the joint is not fully smooth and causes a small bump when it passes
+the pulley. The platter can also turn at
+45\,RPM, but only after a change in the code, because a separate speed button
+was not added. 
+
+Most parts are laser cut or 3D printed, and the rest are cheap standard parts,
+such as 608 bearings, a steel rod, stepper motors and an Arduino, or parts
+reused from the lab. Therefore, the record player is cheap to build. For mass
+production, the parts would be changed as follows. The laser-cut board would be
+replaced by a moulded or wooden plinth. The glued MDF platter would be cast or
+machined from aluminium, which makes it heavier and more accurate. The printed
+bearing housing, hub and pulley would be machined from metal, so the spindle
+runs more accurately. The printed tonearm and lifter parts would be injection
+moulded, and the hand-made belt would be replaced by a seamless moulded belt.
+Finally, the Arduino, the stepper drivers and the breadboard would be replaced
+by one custom PCB with a built-in power supply.
 
 TODO: Chtelo by to dat nejaky feedback pomoci LED treba... Mozna uz by se nam to
 neveslo na arduion UNO ale nejaky volny pin tam asi byl...
