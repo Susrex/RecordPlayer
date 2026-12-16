@@ -1,20 +1,56 @@
 \section{Description}
 
-IMHO deleni Mechanics, Electronics, Firmware nema smysl... tak jsem to zmenil
+\begin{figure}[!h]
+    \centering
+    \includegraphics[page=1, trim=360 222 366 215, clip,
+        width=0.8\columnwidth]{assembly_drawing.pdf}
+    \caption{Assembly of the record player: 1 base, 2 platter and spindle,
+        3 drive, 4 tonearm, 5 tonearm lifter.}
+    \label{fig:assembly}
+\end{figure}
 
-The record player consist of two main mechanisms. The platter with tonearm and
-tonearm lifter which allows automatic tonearm placement and removal.
+The record player consists of three main mechanisms: the belt-driven platter, the tonearm and
+tonearm lifter which allows automatic tonearm placement and removal
+(Fig.~\ref{fig:assembly}).
 
-\subsection{Platter and Tonearm}
+\subsection{Platter and drive}
 
-TODO: board, platter, spindle and bearings, belt drive and pulley, tonearm, lift
-mechanism. Alternatives we considered.
+The main design goal of the platter and drive was to keep vibration away from
+the stylus. Any vibration of the platter is picked up by the cartridge and heard
+as low-frequency noise. Our design tries to reduce it as much as possible to come close to the quality of commercial record players.
 
-TODO: Arduino Uno, stepper drivers, motors, servo, hall sensors, buttons, audio
-chain.
+The platter is made of five laser-cut 3\,mm MDF discs glued
+together into a 15\,mm thick, heavy and stiff disc (outer diameter 300\,mm). The
+mass helps to keep the speed steady and avoid rapid starts and stops. The two middle discs are smaller
+(\O292\,mm) and form the groove for the belt.
 
-TODO: platter step timer, speed sensor interrupt and speed correction, tonearm
-state machine.
+The platter is driven by a NEMA~17 stepper motor through a
+3\,mm round polyurethane belt. A stepper motor turns in small steps, which causes small
+vibrations. In a belt drive the motor is not connected directly to the platter, so
+the elastic belt absorbs most of this vibration~\cite{beltdrive,elliott}. A
+direct drive, as used in Project Orbit~\cite{orbit} that we used for an inspiration, would transfer the
+vibration directly and reduce the quality of the sound.  The belt was cut from a straight piece of cord about 5\,\% shorter than the belt path to achieve tension, and then melted together. The printed motor pulley
+(\O40\,mm at the belt) and the platter groove (\O295\,mm) give a ratio of
+7.375, so a motor speed of 246\,RPM gives 33$\frac{1}{3}$\,RPM.
+
+The platter turns on a hardened \O8\,mm steel
+rod. Two 608 ball bearings in a printed housing hold the rod upright. The rod
+stands on a 7.9\,mm Delrin ball on an M5 washer, which acts as a thrust bearing
+and carries the weight of the platter. This allows for tiny friction when the spindle turns and holds the weight of the platter instead of the top bearing.
+
+The platter hub connects the platter to the rod. Our first design had a small flange and attached to the rod using just one M3 screw. Due to small surface area and only one screw, the platter was wobbly and always tilted to one side. The final version uses three M3 screws which better distributes the pressure against the steel rod and the wide flange holds the platter flat.
+
+The stepper motor is controlled by an A4988 driver at 1/16 microstep, which
+makes the motor run smoother. At 33$\frac{1}{3}$\,RPM the driver needs 13\,111
+step pulses per second. One button starts and stops the platter. The platter speeds up and
+slows down gradually over 2\,s, so the belt does not slip. When the platter stops,
+the driver is switched off, so the motor does not hum or get hot. Without feedback, small errors in the pulley and platter sizes change the speed. Therefore, a magnet on the bottom of the platter and a hall sensor on the board
+below it give one pulse per turn. The pulse starts an interrupt on pin D2, which measures the time of
+each turn with \texttt{micros()}. After each turn, the firmware sends the speed to
+the computer over serial and changes the step period to remove half of the
+speed error.
+
+\subsection{Tonearm}
 
 % \subsection{Tonearm lifter}
 %
@@ -58,7 +94,7 @@ state machine.
 % cartridge.
 \subsection{Tonearm Lifter}
 
-The second major subsystem is the automatic tonearm lifter, which places the
+The last major subsystem is the automatic tonearm lifter, which places the
 stylus onto the record at the start of playback and lifts it clear once playback
 is stopped. The mechanism provides two degrees of freedom driven by separate
 actuators for horizontal positioning and vertical lifting.
