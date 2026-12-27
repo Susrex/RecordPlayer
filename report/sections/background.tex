@@ -1,3 +1,9 @@
 \section{Background}
-TODO: earlier DIY record players (e.g.\ the ITU DIY record player from 2022),
-commercial turntables, what we reused and what we designed.
+
+Commercial turntables mainly use one of two drive types. In a belt drive, an elastic belt connects the motor to the platter and absorbs part of the motor vibration~\cite{beltdrive,elliott}. In a direct drive, the motor turns the platter without a belt. Turntables also differ in how the tonearm is moved. On a manual turntable, the user places and lifts the tonearm by hand. A fully automatic turntable does this at the push of a button.
+
+There are also many DIY record players. One example is Project Orbit~\cite{orbit}, a 3D printed proof of concept with a geared DC motor and direct drive.
+
+The closest project to ours is the DIY record player made in this course in 2022~\cite{itu2022}. It also has a belt drive, an Arduino Uno, and a fork that moves the tonearm without being attached to it. The authors describe three main weaknesses: a noisy DC motor, a printed spindle that was not completely straight, and a fork that could not find the tonearm in the middle of a record.
+
+We kept the main ideas of this project, but designed our own parts and wrote our own firmware. To avoid the same problems, we use a stepper motor for the platter, a steel rod as the spindle, and a hall sensor on the lifter that finds the tonearm at any position on the record.

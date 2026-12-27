@@ -1,0 +1,22 @@
+% Signal path from the cartridge to the speakers.
+\begin{tikzpicture}[font=\sffamily\scriptsize, line width=0.5pt,
+    block/.style={draw, line width=0.8pt, fill=black!4},
+    name/.style={font=\sffamily\scriptsize\bfseries, align=center}]
+\draw[block] (0,-0.3) rectangle (1.75,2.4);
+\node[name, rotate=90] at (0.45,1.05) {Cartridge\\(Shure M75MB)};
+% the part of the cable that runs inside the tonearm
+\fill[black!10] (2.2,-0.3) rectangle (4.5,2.4);
+\node[align=center, above] at (3.35,2.4) {inside the tube\\and the pivot};
+\foreach \y/\p in {2.1/L+, 1.5/L$-$, 0.6/R+, 0/R$-$} {
+    \draw (1.75,\y) node[left] {\p} -- (6.6,\y);
+    \fill (5.0,\y) circle (0.06);
+}
+\node[align=center, above] at (5.0,2.4) {solder\\joints};
+\draw[block] (6.6,-0.3) rectangle (8.2,2.4);
+\node[name] at (7.4,1.05) {Phono\\preamp};
+\node[left] at (6.6,1.8) {RCA left};
+\node[left] at (6.6,0.3) {RCA right};
+\draw[->, line width=0.8pt] (8.2,1.05) -- (8.8,1.05);
+\draw[block] (8.8,-0.3) rectangle (10.3,2.4);
+\node[name] at (9.55,1.05) {Active\\speakers};
+\end{tikzpicture}

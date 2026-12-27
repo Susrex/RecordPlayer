@@ -1,0 +1,101 @@
+% Electrical schema. The pin numbers must match player/player.ino.
+\begin{tikzpicture}[font=\sffamily\scriptsize, line width=0.5pt,
+    block/.style={draw, line width=0.8pt, fill=black!4},
+    name/.style={font=\sffamily\footnotesize\bfseries, align=center}]
+
+% net tags: \pwr{x,y}{net} and \gnd{x,y}
+\newcommand{\pwr}[2]{\draw (#1) -- ++(0,0.18) ++(-0.16,0) -- ++(0.32,0) ++(-0.16,0) node[above, inner sep=1.5pt] {#2};}
+\newcommand{\gnd}[1]{\draw (#1) -- ++(0,-0.12) ++(-0.16,0) -- ++(0.32,0) ++(-0.26,-0.06) -- ++(0.20,0) ++(-0.14,-0.06) -- ++(0.08,0);}
+
+% --- Arduino Uno ---
+\draw[block] (5.6,0.2) rectangle (8.4,11);
+\node[name] at (7,5.9) {Arduino\\Uno};
+\draw (6.2,11) -- (6.2,11.2); \pwr{6.2,11.2}{12\,V}
+\draw (7.2,11) -- (7.2,11.2); \pwr{7.2,11.2}{5\,V}
+\node[below] at (6.2,11) {VIN};
+\node[below] at (7.2,11) {5V};
+\draw (7,0.2) -- (7,0.05); \gnd{7,0.05}
+\node[above] at (7,0.2) {GND};
+
+% --- 12 V supply ---
+\draw[block] (0.4,10.1) rectangle (2.6,11);
+\node[name] at (1.5,10.55) {12\,V DC supply};
+\draw (2.6,10.8) -- (3.2,10.8); \pwr{3.2,10.8}{12\,V}
+\draw (2.6,10.3) -- (3.2,10.3); \gnd{3.2,10.3}
+
+% --- Hall sensors: y, name, output, pin ---
+\foreach \y/\n/\o/\p in {8.2/{Speed sensor\\(HW-484)}/DO/D2, 6.0/{Tonearm sensor\\(HW-484)}/AO/A0} {
+    \draw[block] (0.2,\y-0.75) rectangle (2.9,\y+0.75);
+    \node[name, font=\sffamily\scriptsize\bfseries] at (1.32,\y) {\n};
+    \node[left] at (2.9,\y+0.45) {+};
+    \node[left] at (2.9,\y) {\o};
+    \node[left] at (2.9,\y-0.45) {G};
+    \draw (2.9,\y+0.45) -- (3.4,\y+0.45); \pwr{3.4,\y+0.45}{5\,V}
+    \draw (2.9,\y-0.45) -- (3.4,\y-0.45); \gnd{3.4,\y-0.45}
+    \draw (2.9,\y) -- (5.6,\y) node[right] {\p};
+}
+
+% --- Push buttons to GND ---
+\foreach \y/\n/\p in {4.0/Platter/D3, 2.7/Place/D11, 1.4/Remove/D12} {
+    \node[left, font=\sffamily\scriptsize\bfseries] at (2.0,\y) {\n};
+    \draw (2.2,\y-0.15) -- (2.2,\y) -- (2.7,\y); \gnd{2.2,\y-0.15}
+    \draw[fill=white] (2.75,\y) circle (0.05) (3.35,\y) circle (0.05);
+    \draw (2.72,\y+0.14) -- (3.38,\y+0.14) (3.05,\y+0.14) -- (3.05,\y+0.34) (2.92,\y+0.34) -- (3.18,\y+0.34);
+    \draw (3.4,\y) -- (5.6,\y) node[right] {\p};
+}
+
+% --- A4988 drivers: top y, name, motor ---
+\foreach \y/\n/\m in {11/Platter driver/{Platter\\motor}, 5.5/Lifter driver/{Lifter\\motor}} {
+    \draw[block] (10.6,\y-4.5) rectangle (13.4,\y);
+    \node[name] at (12.25,\y-3.1) {A4988};
+    \node[font=\sffamily\scriptsize\bfseries, above] at (12,\y) {\n};
+    % motor supply with capacitor
+    \node[left] at (13.4,\y-0.4) {VMOT};
+    \node[left] at (13.4,\y-1.1) {GND};
+    \draw (13.4,\y-0.4) -- (14.7,\y-0.4); \pwr{14.7,\y-0.4}{12\,V}
+    \draw (13.4,\y-1.1) -- (14.7,\y-1.1); \gnd{14.7,\y-1.1}
+    \draw (14.0,\y-0.4) -- (14.0,\y-0.7) (13.85,\y-0.7) -- (14.15,\y-0.7) (13.85,\y-0.8) -- (14.15,\y-0.8) (14.0,\y-0.8) -- (14.0,\y-1.1);
+    \fill (14.0,\y-0.4) circle (0.04) (14.0,\y-1.1) circle (0.04);
+    \node[right, inner sep=1pt] at (14.17,\y-0.75) {100\,\textmu F};
+    % motor coils
+    \draw[block] (15.2,\y-3.35) rectangle (16.8,\y-1.75);
+    \node[name, font=\sffamily\scriptsize\bfseries] at (16,\y-2.55) {\m};
+    \foreach \d/\c in {1.95/2B, 2.35/2A, 2.75/1A, 3.15/1B}
+        \draw (13.4,\y-\d) node[left] {\c} -- (15.2,\y-\d);
+    % logic supply
+    \node[left] at (13.4,\y-3.75) {VDD};
+    \node[left] at (13.4,\y-4.2) {GND};
+    \draw (13.4,\y-3.75) -- (14.0,\y-3.75); \pwr{14.0,\y-3.75}{5\,V}
+    \draw (13.4,\y-4.2) -- (14.0,\y-4.2); \gnd{14.0,\y-4.2}
+    % RESET is held high by SLEEP
+    \draw (10.6,\y-1.45) node[right] {SLEEP} -- (10.2,\y-1.45) -- (10.2,\y-1.9) -- (10.6,\y-1.9) node[right] {RESET};
+}
+
+% platter driver control, left pins in the same order as on the A4988 board
+\foreach \y/\p/\s in {10.6/D13/DIR, 10.1/D4/STEP, 6.9/D5/EN}
+    \draw (8.4,\y) node[left] {\p} -- (10.6,\y) node[right] {\s};
+\foreach \y/\s in {8.5/MS3, 8.1/MS2, 7.7/MS1}
+    \draw (10.0,\y) -- (10.6,\y) node[right] {\s};
+\draw (10.0,8.5) -- (10.0,7.7);
+\draw (10.0,8.1) -- (9.4,8.1); \pwr{9.4,8.1}{5\,V}
+% pull-up from EN to 5 V keeps the driver off during a reset
+\draw (10.0,7.7) -- (10.0,7.5) (10.0,7.1) -- (10.0,6.9);
+\draw[fill=white] (9.92,7.1) rectangle (10.08,7.5);
+\node[left, inner sep=1pt] at (9.88,7.3) {10\,k$\Omega$};
+\fill (10.0,8.1) circle (0.04) (10.0,7.7) circle (0.04) (10.0,6.9) circle (0.04);
+
+% lifter driver control
+\foreach \y/\p/\s in {5.1/D7/DIR, 4.6/D6/STEP}
+    \draw (8.4,\y) node[left] {\p} -- (10.6,\y) node[right] {\s};
+
+% pins that are not connected are marked with a cross
+\foreach \y/\s in {3.0/MS3, 2.6/MS2, 2.2/MS1, 1.4/EN}
+    \draw (10.6,\y) node[right] {\s} -- (10.35,\y) ++(-0.07,-0.07) -- ++(0.14,0.14) ++(-0.14,0) -- ++(0.14,-0.14);
+
+% --- Servo ---
+\draw[block] (10.6,-0.95) rectangle (13.4,0.7);
+\node[name, font=\sffamily\scriptsize\bfseries] at (12.2,-0.12) {Lift servo\\(TGY1501)};
+\draw (8.4,0.45) node[left] {D8} -- (10.6,0.45) node[right] {S};
+\draw (10.6,-0.25) node[right] {+} -- (9.8,-0.25); \pwr{9.8,-0.25}{5\,V}
+\draw (10.6,-0.65) node[right] {$-$} -- (9.8,-0.65); \gnd{9.8,-0.65}
+\end{tikzpicture}
