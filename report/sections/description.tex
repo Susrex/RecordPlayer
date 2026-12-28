@@ -2,78 +2,130 @@
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[trim=500 262 28 140, clip,
-        width=\columnwidth]{record player final Drawing.pdf}
+    \includegraphics[trim=500 262 28 140,clip,width=\columnwidth]{record player
+        final Drawing.pdf}
     \caption{Assembly of the record player.}
     \label{fig:assembly}
 \end{figure}
 
-The record player consists of three main mechanisms: the belt-driven platter, the tonearm and
-tonearm lifter which allows automatic tonearm placement and removal
-(Fig.~\ref{fig:assembly}). All parts are listed in Tables~\ref{tab:bom}
+The record player consists of three main mechanisms: the belt-driven platter,
+the tonearm and tonearm lifter which allows automatic tonearm placement and
+removal (Fig.~\ref{fig:assembly}). All parts are listed in Tables~\ref{tab:bom}
 and~\ref{tab:bom_el} in the annex.
 
 \subsection{Platter and drive}
 
 The main design goal of the platter and drive was to keep vibration away from
 the stylus. Any vibration of the platter is picked up by the cartridge and heard
-as low-frequency noise. Our design tries to reduce it as much as possible to come close to the quality of commercial record players.
+as low-frequency noise. Our design tries to reduce it as much as possible to
+come close to the quality of commercial record players.
 
-The platter is made of five laser-cut 3\,mm MDF discs glued
-together into a 15\,mm thick, heavy and stiff disc (outer diameter 300\,mm). The
-mass helps to keep the speed steady and avoid rapid starts and stops. The two middle discs are smaller
-(\O292\,mm) and form the groove for the belt.
+The platter is made of five laser-cut 3\,mm MDF discs glued together into a
+15\,mm thick, heavy and stiff disc (outer diameter 300\,mm). The mass helps to
+keep the speed steady and avoid rapid starts and stops. The two middle discs are
+smaller (\O292\,mm) and form the groove for the belt.
 
-The platter is driven by a NEMA~17 stepper motor through a
-3\,mm round polyurethane belt. A stepper motor turns in small steps, which causes small
-vibrations. In a belt drive the motor is not connected directly to the platter, so
-the elastic belt absorbs most of this vibration~\cite{beltdrive,elliott}. A
-direct drive, as used in Project Orbit~\cite{orbit} that we used for an inspiration\footnote{\raggedright ``We Created a WORKING 3D PRINTED RECORD PLAYER!'', \texttt{https://www.youtube.com/watch?v=hLgaS90CrcI}}, would transfer the
-vibration directly and reduce the quality of the sound. The earlier ITU DIY
+The platter is driven by a NEMA~17 stepper motor through a 3\,mm round
+polyurethane belt. A stepper motor turns in small steps, which causes small
+vibrations. In a belt drive the motor is not connected directly to the platter,
+so the elastic belt absorbs most of this vibration~\cite{beltdrive, elliott}. A
+direct drive, as used in Project Orbit~\cite{orbit} that we used for an
+inspiration\footnote{\raggedright ``We Created a WORKING 3D PRINTED RECORD
+PLAYER!'', \texttt{https://www.youtube.com/watch?v=hLgaS90CrcI}}, would transfer
+the vibration directly and reduce the quality of the sound. The earlier ITU DIY
 record player~\cite{itu2022} also used a belt, but with a DC motor, which was
 noisy at 33\,RPM and needed a PID controller to hold its speed. We chose a
-stepper motor, because its speed is set exactly by the step rate.  The belt was cut from a straight piece of cord about 5\,\% shorter than the belt path to achieve tension, and then melted together. The printed motor pulley
-(\O40\,mm at the belt) and the platter groove (\O295\,mm) give a ratio of
-7.375, so a motor speed of 246\,RPM gives 33$\frac{1}{3}$\,RPM.
+stepper motor, because its speed is set exactly by the step rate. The belt was
+cut from a straight piece of cord about 5\,\% shorter than the belt path to
+achieve tension, and then melted together. The printed motor pulley (\O40\,mm at
+the belt) and the platter groove (\O295\,mm) give a ratio of 7.375, so a motor
+speed of 246\,RPM gives 33$\frac{1}{3}$\,RPM.
 
-The groove of the pulley is 3\,mm wide and has a floor diameter of \O37\,mm, so the centre of the 3\,mm belt runs at \O40\,mm. Raised edges (\O44\,mm) on both sides keep the belt in the groove. The groove in the platter is 6\,mm wide, twice the width of the belt, so a small height difference between the pulley and the platter does not push the belt out. The hole in the middle of the pulley is D-shaped like the motor shaft, so the pulley cannot slip. An M3 screw goes in from the side, through a nut held in a slot in the plastic, and presses on the flat side of the shaft. This screw also sets the height of the pulley, so that its groove lines up with the groove of the platter. Our first pulley was made for a flat belt and had a slightly rounded running surface. We replaced this surface with a groove when we changed to the round belt.
+The groove of the pulley is 3\,mm wide and has a floor diameter of \O37\,mm, so
+the centre of the 3\,mm belt runs at \O40\,mm. Raised edges (\O44\,mm) on both
+sides keep the belt in the groove. The groove in the platter is 6\,mm wide,
+twice the width of the belt, so a small height difference between the pulley and
+the platter does not push the belt out. The hole in the middle of the pulley is
+D-shaped like the motor shaft, so the pulley cannot slip. An M3 screw goes in
+from the side, through a nut held in a slot in the plastic, and presses on the
+flat side of the shaft. This screw also sets the height of the pulley, so that
+its groove lines up with the groove of the platter. Our first pulley was made
+for a flat belt and had a slightly rounded running surface. We replaced this
+surface with a groove when we changed to the round belt.
 
-The platter turns on a hardened \O8\,mm steel
-rod. Two 608 ball bearings in a printed housing hold the rod upright. The rod
-stands on a 7.9\,mm Delrin ball on an M5 washer, which acts as a thrust bearing
-and carries the weight of the platter. This allows for tiny friction when the spindle turns and holds the weight of the platter instead of the top bearing.
+The platter turns on a hardened \O8\,mm steel rod. Two 608 ball bearings in a
+printed housing hold the rod upright. The rod stands on a 7.9\,mm Delrin ball on
+an M5 washer, which acts as a thrust bearing and carries the weight of the
+platter. This allows for tiny friction when the spindle turns and holds the
+weight of the platter instead of the top bearing.
 
-The platter hub connects the platter to the rod. Our first design had a small flange and attached to the rod using just one M3 screw. Due to small surface area and only one screw, the platter was wobbly and always tilted to one side. The final version uses three M3 screws which better distributes the pressure against the steel rod and the wide flange holds the platter flat.
+The platter hub connects the platter to the rod. Our first design had a small
+flange and attached to the rod using just one M3 screw. Due to small surface
+area and only one screw, the platter was wobbly and always tilted to one side.
+The final version uses three M3 screws which better distributes the pressure
+against the steel rod and the wide flange holds the platter flat.
 
 The stepper motor is controlled by an A4988 driver at 1/16 microstep, which
 makes the motor run smoother. At 33$\frac{1}{3}$\,RPM the driver needs 13\,111
-step pulses per second. One button starts and stops the platter. The platter speeds up and
-slows down gradually over 2\,s, so the belt does not slip. When the platter stops,
-the driver is switched off, so the motor does not hum or get hot. Without feedback, small errors in the pulley and platter sizes change the speed. Therefore, a magnet on the bottom of the platter and a hall sensor on the board
-below it give one pulse per turn. The pulse starts an interrupt on pin D2, which measures the time of
-each turn with \texttt{micros()}. After each turn, the firmware sends the speed to
-the computer over serial and changes the step period to remove half of the
-speed error.
+step pulses per second. One button starts and stops the platter. The platter
+speeds up and slows down gradually over 2\,s, so the belt does not slip. When
+the platter stops, the driver is switched off, so the motor does not hum or get
+hot. Without feedback, small errors in the pulley and platter sizes change the
+speed. Therefore, a magnet on the bottom of the platter and a hall sensor on the
+board below it give one pulse per turn. The pulse starts an interrupt on pin D2,
+which measures the time of each turn with \texttt{micros()}. After each turn,
+the firmware sends the speed to the computer over serial and changes the step
+period to remove half of the speed error.
 
 \subsection{Tonearm}
 
-The tonearm holds the cartridge and lets the needle (stylus) follow the groove of the record. It must move with as little friction as possible, so no motor is connected to it: during playback, only the groove moves it. It consists of an aluminium tube (\O10\,mm, 1\,mm wall) with a headshell at the front, a counterweight at the back and a pivot between them. All parts except the tube, the bearings and the screws are 3D printed.
+The tonearm holds the cartridge and lets the needle (stylus) follow the groove
+of the record. It must move with as little friction as possible, so no motor is
+connected to it: during playback, only the groove moves it. It consists of an
+aluminium tube (\O10\,mm, 1\,mm wall) with a headshell at the front, a
+counterweight at the back and a pivot between them. All parts except the tube,
+the bearings and the screws are 3D printed.
 
 \subsubsection{Movement}
-The tonearm moves in two directions. It turns horizontally to follow the groove towards the centre of the record. It also tilts vertically, so that the needle can follow an uneven record and the lifter can raise the arm.
 
-For the horizontal movement, the pivot base is screwed to the board and holds two 608 ball bearings, one at the bottom and one at the top. The shaft of a printed fork goes through both bearings. A small shoulder on the shaft rests on the inner ring of the top bearing, so the fork does not rub against the base. Our first pivot had only one bearing, which made the arm less stable. The final version has two bearings, 37\,mm apart, which hold the shaft upright.
+The tonearm moves in two directions. It turns horizontally to follow the groove
+towards the centre of the record. It also tilts vertically, so that the needle
+can follow an uneven record and the lifter can raise the arm.
 
-For the vertical movement, the tube is clamped with an M3 screw in a collar between the two sides of the fork. The collar tilts on two M3 screws, one on each side. The screws are fixed in the fork, but the holes in the collar are slightly larger than the screws, so the collar turns freely on them.
+For the horizontal movement, the pivot base is screwed to the board and holds
+two 608 ball bearings, one at the bottom and one at the top. The shaft of a
+printed fork goes through both bearings. A small shoulder on the shaft rests on
+the inner ring of the top bearing, so the fork does not rub against the base.
+Our first pivot had only one bearing, which made the arm less stable. The final
+version has two bearings, 37\,mm apart, which hold the shaft upright.
+
+For the vertical movement, the tube is clamped with an M3 screw in a collar
+between the two sides of the fork. The collar tilts on two M3 screws, one on
+each side. The screws are fixed in the fork, but the holes in the collar are
+slightly larger than the screws, so the collar turns freely on them.
 
 \subsubsection{Headshell and balance}
-The headshell plugs into the front of the tube and holds the cartridge. The needle moves across the record in an arc, so the angle between the cartridge and the groove changes during playback. To keep this error small, the headshell is turned by about 28$^\circ$ relative to the tube. The cartridge is mounted in slots, so its position can be adjusted. The distance between the pivot and the spindle is 258\,mm.
 
-The counterweight (\O48\,mm, 40\,mm long) slides on the back of the tube and is locked with an M3 screw. Its position sets the force of the needle on the record. If the force is too low, the needle can jump out of the groove. If it is too high, the record and the needle wear faster.
+The headshell plugs into the front of the tube and holds the cartridge. The
+needle moves across the record in an arc, so the angle between the cartridge and
+the groove changes during playback. To keep this error small, the headshell is
+turned by about 28$^ \circ$ relative to the tube. The cartridge is mounted in
+slots, so its position can be adjusted. The distance between the pivot and the
+spindle is 258\,mm.
 
-We did not measure the needle force. Instead, we set it by testing with a record on the platter. We started with a very light force. However, the platter is not perfectly level, so the record moves slightly up and down as it turns, and this threw the needle into the air. We increased the force step by step until the needle stayed in the groove.
+The counterweight (\O48\,mm, 40\,mm long) slides on the back of the tube and is
+locked with an M3 screw. Its position sets the force of the needle on the
+record. If the force is too low, the needle can jump out of the groove. If it is
+too high, the record and the needle wear faster.
+
+We did not measure the needle force. Instead, we set it by testing with a record
+on the platter. We started with a very light force. However, the platter is not
+perfectly level, so the record moves slightly up and down as it turns, and this
+threw the needle into the air. We increased the force step by step until the
+needle stayed in the groove.
 
 \subsubsection{Wiring}
+
 \begin{figure}[!t]
     \centering
     \resizebox{\columnwidth}{!}{\input{figures/tonearm_wiring}}
@@ -81,52 +133,26 @@ We did not measure the needle force. Instead, we set it by testing with a record
     \label{fig:tonearm_wiring}
 \end{figure}
 
-The cartridge is a Shure M75MB Type~2. It has two channels with two wires each, so four wires must leave the tonearm (Fig.~\ref{fig:tonearm_wiring}). We used thin, flexible wires taken from two servo cables. They run from the headshell through the tube, leave it through a hole in the bottom of the collar, and continue down through the hollow shaft of the fork and a hole in the board. In this way, the wires pass through the centre of the pivot, where they move the least, and they do not make the arm harder to move. The wires are also hidden, which looks cleaner.
+The cartridge is a Shure M75MB Type~2. It has two channels with two wires each,
+so four wires must leave the tonearm (Fig.~\ref{fig:tonearm_wiring}). We used
+thin, flexible wires taken from two servo cables. They run from the headshell
+through the tube, leave it through a hole in the bottom of the collar, and
+continue down through the hollow shaft of the fork and a hole in the board. In
+this way, the wires pass through the centre of the pivot, where they move the
+least, and they do not make the arm harder to move. The wires are also hidden,
+which looks cleaner.
 
-The four wires are soldered to an RCA cable with one end cut off. The solder joints are wrapped in insulating tape, so that they cannot touch each other. The cable goes to a phono preamplifier, because the signal of the cartridge is only a few millivolts. The preamplifier makes the signal stronger and corrects its frequency balance (RIAA equalisation). Active speakers then play the sound. The audio signal does not pass through the Arduino.
+The four wires are soldered to an RCA cable with one end cut off. The solder
+joints are wrapped in insulating tape, so that they cannot touch each other. The
+cable goes to a phono preamplifier, because the signal of the cartridge is only
+a few millivolts. The preamplifier makes the signal stronger and corrects its
+frequency balance (RIAA equalisation). Active speakers then play the sound. The
+audio signal does not pass through the Arduino.
 
-There is a quiet hum in the sound, which we did not solve. A possible cause is that the thin wires in the tonearm have no shield, unlike a normal audio cable, so they can pick up electrical noise.
+There is a quiet hum in the sound, which we did not solve. A possible cause is
+that the thin wires in the tonearm have no shield, unlike a normal audio cable,
+so they can pick up electrical noise.
 
-% \subsection{Tonearm lifter}
-%
-% The second major mechanism is the tonearm lifter. The mechanism is responsible
-% for placing the tonearm on the record and lifting it off when the record is
-% finished. It has two degrees of freedom - two motors.
-%
-% First it must rotate the tonearm to the correct position - the center of
-% rotation is located directly under the tonearm. This movement is controlled by a
-% stepper motor. Stepper motor is powered by external 12V power supply and
-% controlled by a stepper driver A4988. The stepper driver is controlled by the
-% Arduino Uno using two digital pins. The stepper rotates a platform on which a
-% servo is mounted.
-%
-% The sevro motor is responsible to lift the tonearm up and down. The rotation
-% movement of the servo is converted to linear using \emph{scotch yoke} mechanism.
-% The tonearm must be able to rotate freely in order to follow the groove of the
-% record. Therefor this mechanism in completely independent of the tonearm and it
-% only fixes the tonearm when it is lifted. Servo is powered by 5V from Arduino
-% Uno and controlled by one digital pin.
-%
-% The firmware for this mechanism is implemented as a state machine. The state
-% machine has 4 states for each movement resulting in 4 actions per movement. The
-% original position of the tonearm is lifted and rotated to the side - the side is
-% found by homing the stepper. The place action consist of these actions: rotate
-% clockwise 17deg, move down, counterclockwise. The remove action consist of these
-% actions: rotate clockwise until tonearm detected, move up, counterclockwise.
-%
-% Detection of the tonearm is done using a hall sensor. The hall sensor is mounted
-% on the liftarm fork and there is a magnet mounted on the tonearm. When the
-% tonearm is in the correct position, the hall sensor detects the magnetic field
-% and signals to the Arduino that the tonearm is in place. In order to detect the
-% tonearm analog signal from the hall sensor with a custom threshold is used. The
-% digital output was too unrealiable because the sensor is too far when the fork
-% is down...
-%
-% The firmware is fully asynchronous no blocking calls are used. In the
-% \texttt{loop()} each component is updated (if the update time interval has
-% passed). Even the servo motor must used update function because the default
-% speed of the servo is too fast and it can damage the record and or the
-% cartridge.
 \subsection{Tonearm Lifter}
 
 The last major subsystem is the automatic tonearm lifter, which places the
@@ -140,8 +166,8 @@ and driven by an A4988 stepper driver via two digital pins on the Arduino Uno,
 the stepper rotates a mounting platform carrying the lifting servo.
 
 Vertical actuation is handled by a servo motor whose rotational motion is
-converted into linear travel via a \emph{Scotch yoke} mechanism. During
-playback, the tonearm must swing freely across the record groove without
+converted into linear travel via a \emph{Scotch yoke} \cite{turbek} mechanism.
+During playback, the tonearm must swing freely across the record groove without
 mechanical resistance; accordingly, the lifter is physically decoupled from the
 tonearm and engages it only while raised. The servo is powered by the Arduino
 Uno's $5V$ rail and controlled through a single PWM-capable digital pin.
@@ -186,10 +212,27 @@ step, preventing rapid drops that could damage the stylus or vinyl surface.
     \label{fig:schema}
 \end{figure*}
 
-One Arduino Uno reads all sensors and buttons and controls both stepper motors and the servo (Fig.~\ref{fig:schema}). A 12\,V DC supply powers the two A4988 drivers and the Arduino through its VIN pin. The 5\,V pin of the Arduino supplies the logic side of the drivers, the two hall sensors and the servo. Each driver has a 100\,\textmu F capacitor across its motor supply, which absorbs the voltage spikes that can damage the driver.
+One Arduino Uno reads all sensors and buttons and controls both stepper motors
+and the servo (Fig.~\ref{fig:schema}). A 12\,V DC supply powers the two A4988
+drivers and the Arduino through its VIN pin. The 5\,V pin of the Arduino
+supplies the logic side of the drivers, the two hall sensors and the servo. Each
+driver has a 100\,\textmu F capacitor across its motor supply, which absorbs the
+voltage spikes that can damage the driver.
 
-The two drivers are set up differently. The platter driver has the inputs MS1--MS3 connected to 5\,V, which selects 1/16 microstepping, and its enable input is connected to pin D5, so the firmware can switch the motor off. A 10\,k$\Omega$ resistor between the enable input and 5\,V keeps the motor off while the Arduino starts. On the lifter driver, these inputs are not connected. The motor therefore runs in full steps of 1.8$^\circ$ and is always on, so it also holds the platform in position between movements.
+The two drivers are set up differently. The platter driver has the inputs
+MS1--MS3 connected to 5\,V, which selects 1/16 microstepping, and its enable
+input is connected to pin D5, so the firmware can switch the motor off. A
+10\,k$\Omega$ resistor between the enable input and 5\,V keeps the motor off
+while the Arduino starts. On the lifter driver, these inputs are not connected.
+The motor therefore runs in full steps of 1.8$^ \circ$ and is always on, so it
+also holds the platform in position between movements.
 
-The two hall sensor modules are the same type, but we use different outputs. The speed sensor uses the digital output on pin D2, because this pin can start an interrupt. The tonearm sensor uses the analog output on pin A0, so that the threshold can be set in the firmware. The three buttons connect their pins to ground and use the internal pull-up resistors of the Arduino, so they need no external resistors.
+The two hall sensor modules are the same type, but we use different outputs. The
+speed sensor uses the digital output on pin D2, because this pin can start an
+interrupt. The tonearm sensor uses the analog output on pin A0, so that the
+threshold can be set in the firmware. The three buttons connect their pins to
+ground and use the internal pull-up resistors of the Arduino, so they need no
+external resistors.
 
-The timers of the Arduino also had to be shared. The Servo library uses Timer1, so the step pulses for the platter are timed by Timer2.
+The timers of the Arduino also had to be shared. The Servo library uses Timer1,
+so the step pulses for the platter are timed by Timer2.
